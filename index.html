@@ -847,14 +847,15 @@ const closest=(pts,c)=>[0,-.13,.13].map(a=>{const m=Math.cos(a),n=Math.sin(a),u=
 const flip=p=>p.map(([x,y])=>[-x,y]);
 /* how lopsided a letter is: 0 for one like o that reads the same back to front */
 const lean=c=>glyph(c).m??=apartFrom(framed(flip(inked(glyph(c).s).pts)),c);
-const isDot=(l,b)=>{const d=boxed(l);return Math.max(d.w,d.h)<b.h*.34&&d.t+d.h<b.t+b.h*.45};
-const isLetter=(z,c)=>{
+const isDot=(l,b,easy)=>{const d=boxed(l);return Math.max(d.w,d.h)<b.h*(easy?.45:.34)&&d.t+d.h<b.t+b.h*(easy?.55:.45)};
+/* easy: the kinder check, used once he has stopped writing. The closer one says yes straight away, so it must not go off before he has finished. */
+const isLetter=(z,c,easy)=>{
   const{t,pts}=inked(z),b=boxed(pts),g=glyph(c),m=inked(g.s).t/Math.max(g.b.w,g.b.h);
-  if(Math.max(b.w,b.h)<60||t>Math.max(b.w,b.h)*m*1.75)return false;
-  if((c==='i'||c==='j')&&!(z.length>1&&z.some(l=>isDot(l,b))))return false;
-  const u=framed(pts).p,T=shapeOf(c).p;if(Math.max(...T.map(p=>Math.min(...u.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])))))>.27)return false;
+  if(Math.max(b.w,b.h)<60||t>Math.max(b.w,b.h)*m*(easy?2.3:1.75))return false;
+  if((c==='i'||c==='j')&&!(z.length>1&&z.some(l=>isDot(l,b,easy))))return false;
+  const u=framed(pts).p,T=shapeOf(c).p;if(Math.max(...T.map(p=>Math.min(...u.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])))))>(easy?.33:.27))return false;
   /* nearer to this letter than to any other, and not back to front */
-  const{u:v,d}=closest(pts,c);return d<.105&&d<closest(flip(pts),c).d+.014-Math.min(.013,lean(c)*.8)&&Object.keys(SMALL).map(o=>c<'a'?o.toUpperCase():o).every(o=>o===c||d<apartFrom(v,o)+.012)};
+  const{u:v,d}=closest(pts,c);return d<(easy?.15:.105)&&d<closest(flip(pts),c).d+(easy?.02:.014)-Math.min(.013,lean(c)*.8)&&Object.keys(SMALL).map(o=>c<'a'?o.toUpperCase():o).every(o=>o===c||d<apartFrom(v,o)+(easy?.015:.012))};
 /* pictures: one for each letter, borrowed from sorting where there is one */
 const PICS={
  egg:pt('M50 10q28 26 28 50a28 30 0 0 1-56 0q0-24 28-50z','#fff6e6')+pt('M23 52l9-8 9 8 9-8 9 8 9-8 9 8 1 10-10 8-9-8-9 8-9-8-9 8-10-8z','#ff9fb8')+[[38,80],[50,83],[62,80],[42,32],[57,34]].map(([x,y])=>ci(x,y,3.5,'#35b8d8')).join(''),
@@ -903,19 +904,19 @@ const finger=({svg,ink,col,w},{down,up})=>{let id=null,l,path;
 const apart=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 /* tracing: one stroke at a time, starting at the green dot. He may lift his finger part way, or do the strokes in another order. */
 const follow=b=>new Promise(f=>{
-  const{g,guide}=b,near=13.5*g.k,left=new Set(g.s.keys()),all=[];let part=[],slip=0;
-  const covers=(ink,s,n)=>s.length<3?ink.some(l=>inked([l]).t<34*g.k&&l.some(p=>apart(p,s[0])<n*1.25)):s.filter(p=>ink.some(l=>l.some(q=>apart(p,q)<n))).length>s.length*.86;
+  const{g,guide}=b,near=13.5*g.k,wide=19*g.k,left=new Set(g.s.keys()),all=[];let part=[],slip=0;
+  const covers=(ink,s,n)=>s.length<3?ink.some(l=>inked([l]).t<34*g.k&&l.some(p=>apart(p,s[0])<n*1.25)):s.filter(p=>ink.some(l=>l.some(q=>apart(p,q)<n))).length>s.length*(n===wide?.76:.86);
   const draw=()=>{const k=Math.min(...left);guide.innerHTML=[...left].reverse().map(j=>{const s=g.s[j],on=j===k,d=openPath(s);
     return s.length<3?`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="${b.w*.62}" fill="${on?'#2f9e44':'#ecd9b4'}"/>${on&&!calm?`<g class="tip" transform="translate(${s[0]})"><g class="bob">${HAND}</g></g>`:''}`
     :`<path class="spots ${on?'':'later'}" d="${d}"/>${on?`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="13" fill="#2f9e44"/>${calm?'':`<g class="tip"><animateMotion dur="${Math.max(1.8,s.length*.05).toFixed(1)}s" repeatCount="indefinite" path="${d}"/>${HAND}</g>`}`:''}`}).join('')};
   draw();
   const end=finger(b,{down:()=>guide.querySelector('.tip')?.remove(),up:(l,path)=>{
     const pts=inked([l]).pts,k=Math.min(...left),dot=inked([l]).t<8;
-    if(dot&&![...left].some(j=>g.s[j].length<3&&covers([l],g.s[j],near))){path.remove();return draw()}
-    if(pts.filter(p=>g.s.some(s=>s.some(q=>apart(p,q)<near*1.25))).length<pts.length*.66){
+    if(dot&&![...left].some(j=>g.s[j].length<3&&covers([l],g.s[j],wide))){path.remove();return draw()}
+    if(pts.filter(p=>g.s.some(s=>s.some(q=>apart(p,q)<wide*1.2))).length<pts.length*.5){
       path.classList.add('fade');setTimeout(()=>path.remove(),500);beep(300,0,.15);draw();if(++slip%2===0)say('Follow the dots with your finger!');return}
     all.push(l);part.push(l);const was=left.size;
-    if(covers(part,g.s[k],near))left.delete(k);
+    if(covers(part,g.s[k],wide))left.delete(k);
     for(const j of[...left])if(covers([l],g.s[j],near)&&pts.filter(p=>g.s[j].some(q=>apart(p,q)<near)).length>pts.length*.7||covers(all,g.s[j],near*.5))left.delete(j);
     if(left.size<was){part=[];pop(g.s.length-left.size)}
     if(left.size)return draw();guide.innerHTML='';end();f(all)}})});
@@ -923,13 +924,14 @@ const HAND='<g transform="translate(-24 -2) scale(2.400)"><path d="M8 22c-3-4-6-
 /* on his own: gives the lines once they look like the letter, or false when he has stopped and they do not */
 const alone=b=>new Promise(f=>{const z=[],r=run;let timer;
   const end=finger(b,{down:()=>clearTimeout(timer),up:(l,path)=>{
-    const dotted=/[ij]/.test(b.c);if(inked([l]).t<8&&!dotted){path.remove();if(z.length)timer=setTimeout(judge,2400);return}
-    z.push(l);if(isLetter(z,b.c)){end();return f(z)}timer=setTimeout(judge,2400)}});
-  const judge=()=>{if(r!==run)return;if(inked(z).t<70){z.length=0;b.ink.innerHTML='';return}end();f(isLetter(z,b.c)&&z)}});
-/* one letter on one sheet. how: 'trace' or 'write'; a wrong try brings the dots out to help. */
+    const dotted=/[ij]/.test(b.c);if(inked([l]).t<8&&!dotted){path.remove();if(z.length)timer=setTimeout(judge,2200,false);return}
+    z.push(l);if(isLetter(z,b.c)){end();return f(z)}timer=setTimeout(judge,2200,false)}});
+  const judge=late=>{if(r!==run)return;if(inked(z).t<70){z.length=0;b.ink.innerHTML='';return}
+    if(isLetter(z,b.c,true)){end();return f(z)}if(!late)return timer=setTimeout(()=>judge(true),1800);end();f(false)}});
+/* one letter on one sheet. how: 'trace' or 'write'; the first wrong try gets another go, the second brings the dots out to help. */
 const penning=async(c,how,side,q)=>{const b=sheet(c,side);prompt_(q);
-  let z=how==='trace'?await follow(b):await alone(b);
-  if(!z){ask='';b.ink.classList.add('fade');beep(300,0,.2);await say('Ooh, good try!');b.ink.innerHTML='';b.ink.classList.remove('fade');prompt_('Follow the dots with your finger!');z=await follow(b)}
+  let z=how==='trace'&&await follow(b);
+  for(let k=0;!z;k++){z=k<2?await alone(b):await follow(b);if(z)break;ask='';b.ink.classList.add('fade');beep(300,0,.2);await say('Ooh, good try!');b.ink.innerHTML='';b.ink.classList.remove('fade');prompt_(k?'Follow the dots with your finger!':q)}
   ask='';ding();b.ink.classList.add('pop');b.z=z;return b};
 const cheers=()=>one(PRAISE.filter(x=>!/found/.test(x)));
 const learn=c=>async()=>{const C=c.toUpperCase(),w=ALPHA[c.toLowerCase()],line=`${C} is ${C==='X'?'in':'for'} ${w}!`,side=`<div class="side"><div class="model">${picture(w)}</div><div class="slots">${slot(c)}</div></div>`;
