@@ -1,0 +1,18 @@
+# Animal bus
+
+A narrated, animated learning game for young children. It runs in any modern web browser, with nothing to install.
+
+- **Numbers:** counting to 50, tens and ones, odd and even, and a hundred chart
+- **Opposites:** 36 animated pairs, such as hot and cold
+- **Emotions:** 16 animated feelings, such as happy and sad
+
+Progress is saved only in the player's own browser. The game has no accounts, ads or tracking.
+
+## Run it on a computer
+
+The recorded voice needs a small web server. From this folder, run `python -m http.server`, then open http://localhost:8000.
+
+## Credits
+
+- Voice: "Bella" from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0)
+- Font: [Baloo 2](https://fonts.google.com/specimen/Baloo+2) (SIL Open Font License), loaded from Google Fonts
