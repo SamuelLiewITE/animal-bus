@@ -665,30 +665,32 @@ const THINGS={
 const thing=(c,w)=>`<svg class="tg" viewBox="0 0 100 100" aria-hidden="true">${THINGS[c][w]}</svg>`;
 /* the little pictures on a category card never include the one being sorted */
 const binArt=(c,not)=>`<span class="three">${Object.keys(THINGS[c]).filter(w=>w!==not).slice(0,3).map(w=>thing(c,w)).join('')}</span>`;
-const sort=async(right,item,cats,read)=>{
-  picks.innerHTML='';yard.innerHTML=`<div class="sort"><div class="thing">${thing(right,item)}</div><div class="bins">${cats.map(c=>`<button data-c="${c}" aria-label="${c}" style="--c:${BIN[c]}">${binArt(c,item)}<span>${cap1(c)}</span></button>`).join('')}</div></div>`;
-  const bins=[...yard.querySelectorAll('.bins button')],good=bins.find(b=>b.dataset.c===right),r=run,q=`${cap1(item)}! Where does it go?`;
-  /* ask, then name the three cards while each one lights up; a tap ends it straight away */
-  let turn=0;const quiet=()=>{turn++;bins.forEach(b=>b.classList.remove('now'))};
-  const askIt=async names=>{const t=++turn;await prompt_(q);if(!names)return;for(const b of bins){if(t!==turn||r!==run)return;b.classList.add('now');await say(cap1(b.dataset.c)+'!');if(t!==turn||r!==run)return;b.classList.remove('now')}seen=Date.now()};
-  askIt(read);
+const WHAT={apple:'an apple','ice cream':'an ice cream',grass:'grass',bread:'bread',pizza:'pizza'},MANY=['blocks','shorts','socks','shoes'];
+const sort=async(right,item,cats)=>{
+  picks.innerHTML='';yard.innerHTML=`<div class="sort"><div class="bins">${cats.map(c=>`<button data-c="${c}" aria-label="${c}" style="--c:${BIN[c]}">${binArt(c,item)}<span>${cap1(c)}</span></button>`).join('')}</div><div class="thing">${thing(right,item)}</div></div>`;
+  const bins=[...yard.querySelectorAll('.bins button')],good=bins.find(b=>b.dataset.c===right),many=MANY.includes(item),it=many?item:WHAT[item]||'a '+item;
+  /* recorded as one whole sentence for each picture and trio, in this order, so it sounds natural */
+  const q2=`${many?'Are':'Is'} ${it} ${cats[0]}, ${cats[1]}, or ${cats[2]}?`,q=`${many?'These are':'This is'} ${it}! ${q2}`;
+  /* light up each card as its name is spoken, judged by how far through the sentence the voice is */
+  const at=cats.map(c=>q2.indexOf(c+(c===cats[2]?'?':','))/q2.length);
+  const glow=setInterval(()=>{if(!good.isConnected)return clearInterval(glow);const url=ask&&clip(q2),p=url&&tape.src===url&&!tape.paused&&tape.duration?tape.currentTime/tape.duration:0;let n=-1;at.forEach((a,k)=>{if(p>=a-.03&&p>0)n=k});bins.forEach((b,k)=>b.classList.toggle('now',k===n))},60);
+  prompt_(q);
   for(;;){
-    const b=await new Promise(f=>bins.forEach(e=>e.onclick=()=>f(e)));bins.forEach(e=>e.onclick=null);ask='';quiet();
+    const b=await new Promise(f=>bins.forEach(e=>e.onclick=()=>f(e)));bins.forEach(e=>e.onclick=null);ask='';
     if(b===good)break;
-    bump(b,'wob');await say('Ooh, good try!');good.classList.add('hint');askIt(false)}
-  good.classList.remove('hint');good.classList.add('found');ding();
-  const t=yard.querySelector('.thing'),a=t.getBoundingClientRect(),z=good.getBoundingClientRect();
+    bump(b,'wob');await say('Ooh, good try!');good.classList.add('hint');prompt_(q)}
+  clearInterval(glow);bins.forEach(e=>e.classList.remove('now','hint'));good.classList.add('found');ding();
+  const r=run,t=yard.querySelector('.thing'),a=t.getBoundingClientRect(),z=good.getBoundingClientRect();
   t.animate([{transform:'none'},{transform:'scale(1.12)',offset:.25},{transform:`translate(${z.x+z.width/2-a.x-a.width/2}px,${z.y+z.height/2-a.y-a.height/2}px) scale(.15)`}],{duration:700,easing:'ease-in-out',fill:'forwards'});
   setTimeout(()=>r===run&&bump(good,'cheer'),650);
   await say(`${one(PRAISE)} ${cap1(right)}!`);await wait(300)};
 const BIN={vehicles:'#e23b2e',plants:'#3f9a3c',buildings:'#7b3fc4',animals:'#d9731a',food:'#d92f7d',clothes:'#1f7fc4',toys:'#1f4fd1',furniture:'#8a5a34'};
-/* plants and food never meet (an apple is both), nor toys and animals (a teddy) */
+/* plants and food never meet (an apple is both), nor toys and animals (a teddy). The order matches the recordings. */
 const TRIOS=['vehicles plants buildings','animals food vehicles','clothes toys food','animals plants clothes','furniture food buildings','toys furniture vehicles','clothes buildings animals','furniture plants toys'].map(t=>t.split(' '));
-const clash=(a,b)=>['plants food','animals toys'].some(p=>p.includes(a)&&p.includes(b)&&a!==b);
 L.push(...TRIOS.map((t,i)=>({id:'s-'+i,group:'s',name:cap1(t.join(', ')),art:`<span class="three">${t.map(c=>thing(c,Object.keys(THINGS[c])[i%6])).join('')}</span>`,play:async()=>{
-  const cats=mix(t),six=mix(t.flatMap(c=>mix(Object.keys(THINGS[c])).slice(0,2).map(w=>[c,w])));
-  for(let k=0;k<6;k++){steps(2,[k,6]);await sort(...six[k],cats,k<2)}}})));
-const SMIX={id:'s-mix',group:'mix',cat:'s',name:'Mix them up',play:async()=>{const eight=mix(Object.keys(THINGS));for(let k=0;k<8;k++){steps(2,[k,8]);const c=eight[k],got=[c];for(const g of mix(eight))if(got.length<3&&!got.includes(g)&&got.every(h=>!clash(g,h)))got.push(g);await sort(c,one(Object.keys(THINGS[c])),mix(got),true)}}};
+  const six=mix(t.flatMap(c=>mix(Object.keys(THINGS[c])).slice(0,2).map(w=>[c,w])));
+  for(let k=0;k<6;k++){steps(2,[k,6]);await sort(...six[k],t)}}})));
+const SMIX={id:'s-mix',group:'mix',cat:'s',name:'Mix them up',play:async()=>{const eight=mix(Object.keys(THINGS));for(let k=0;k<8;k++){steps(2,[k,8]);const c=eight[k];await sort(c,one(Object.keys(THINGS[c])),one(TRIOS.filter(t=>t.includes(c))))}}};
 L.push(SMIX);
 const CATS={o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX}};
 for(const[k,v]of Object.entries({opp1:['hot','big','up'],opp2:['fast','day','full'],opp3:['happy','open','wet']}))if(S.done[k]){v.forEach(p=>S.done['o-'+p]=1);delete S.done[k]}
