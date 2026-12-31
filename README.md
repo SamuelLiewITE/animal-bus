@@ -7,6 +7,7 @@ A narrated, animated learning game for young children. It runs in any modern web
 - **Emotions:** 24 animated feelings, such as happy and sad
 - **Categories:** 48 pictures to sort, such as vehicles, plants and buildings
 - **Shapes:** 8 biscuit shapes to draw with a finger, such as a circle and a star
+- **Writing:** small and capital letters to watch, trace and write, then 12 short words such as cat and car
 
 Progress is saved only in the player's own browser. The game has no accounts, ads or tracking.
 

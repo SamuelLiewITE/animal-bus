@@ -163,6 +163,12 @@ b{font-weight:800}
 .choc{fill:none;stroke:#8a4b22;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}.fade{opacity:0;transition:opacity .8s}
 .spots{fill:none;stroke:#d9a45a;stroke-width:13;stroke-linecap:round;stroke-dasharray:.1 23}.tip{pointer-events:none}
 .four ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.wax{fill:none;stroke-linecap:round;stroke-linejoin:round}.crayon{pointer-events:none}.mat.page{background:#fffdf6}.page .spots{stroke:#f08a1d}.page .spots.later{stroke:#e8d8b8}.page .guide{pointer-events:none}
+.side{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,20px);flex:none;width:min(24vw,250px)}.side .model{width:min(18vw,190px)}
+.slots{display:flex;justify-content:center;background:var(--paper);border-radius:20px;padding:6px 10px;box-shadow:0 6px 0 #2b1b4540}.slots svg{height:clamp(64px,17vh,150px);width:auto;max-width:100%;display:block}.slots span{border-radius:14px;padding:0 1px;min-width:0}.slots span.now{background:#ffe48a}
+.tabs{display:flex;justify-content:center;gap:12px;margin:0 auto 24px}.tabs button{background:#ffffff38;color:#fff;border-radius:20px;padding:6px 26px;min-height:58px;font-size:28px;font-weight:800}.tabs button[aria-pressed=true]{background:var(--sun);color:#2b1b45}
+@media(orientation:portrait){.side{flex-direction:row;justify-content:center;width:100%}.side .model{width:min(26vw,14vh)}.slots svg{height:min(12vh,24vw)}}
+@media(max-height:480px) and (orientation:landscape){.side .model{width:min(15vw,34vh)}.slots svg{height:24vh}}
 @media(orientation:portrait){.draw{flex-direction:column}.model{width:min(30vw,17vh)}.mat{width:min(90vw,48vh)}}
 @media(max-height:480px) and (orientation:landscape){.mat{width:min(66vw,92vh)}}
 
@@ -820,7 +826,135 @@ const sketch=async(s,dotted)=>{
 L.push(...Object.keys(SHAPES).map((s,i)=>({id:'d-'+s,group:'d',name:cap1(s),art:shapeArt(s,i),play:async()=>{for(let k=0;k<3;k++){dots(k,3);await sketch(s,!k)}}})));
 const DMIX={id:'d-mix',group:'mix',cat:'d',name:'Mix them up',play:async()=>{const m=mix(Object.keys(SHAPES)).slice(0,6);for(let k=0;k<6;k++){dots(k,6);await sketch(m[k],false)}}};
 L.push(DMIX);
-const CATS={n:{title:'Numbers',colour:'#1f5fc4',mix:NMIX},o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX},d:{title:'Shapes',colour:'#b5530f',mix:DMIX}};
+/* writing: watch a letter being written, trace it, then write it alone; then short words. Letters are lists of pen strokes in writing order: 0 is the top line, 50 the middle, 100 the line they stand on, 150 the bottom of a tail. */
+const BOWL='M48 62A24 25 0 1 0 48 88',ARCH='70C14 46 46 40 46 70V100';
+const SMALL={a:BOWL+'|M48 50V100',b:'M6 0V100|M6 62A24 25 0 1 1 6 88',c:'M46 60A24 25 0 1 0 46 90',d:BOWL+'|M48 0V100',e:'M6 75H48A21 25 0 1 0 43 92',f:'M46 12C38-4 20-2 20 20V100|M4 50H40',g:BOWL+'|M48 50V126C48 152 14 154 6 136',h:'M8 0V100|M8 '+ARCH,i:'M20 50V100|M20 24v1',j:'M30 50V126C30 148 10 150 4 138|M30 24v1',k:'M8 0V100|M42 50L8 78|M20 69L44 100',l:'M20 0V100',m:'M6 50V100|M6 66C10 44 38 44 38 66V100|M38 66C42 44 70 44 70 66V100',n:'M8 50V100|M8 '+ARCH,o:'M27 50A24 25 0 0 0 27 100A24 25 0 0 0 27 50',p:'M6 50V150|M6 62A24 25 0 1 1 6 88',q:BOWL+'|M48 50V150',r:'M10 50V100|M10 70C14 52 28 46 40 54',s:'M42 58C34 46 10 48 10 62C10 76 44 72 44 87C44 104 14 104 6 90',t:'M22 18V88C22 100 34 102 42 96|M4 50H40',u:'M8 50V80C8 106 44 106 46 80|M46 50V100',v:'M4 50L25 100L46 50',w:'M2 50L18 100L34 56L50 100L66 50',x:'M6 50L46 100|M46 50L6 100',y:'M4 50L26 100|M48 50L6 146',z:'M6 50H44L6 100H46'};
+const TALL={a:'M36 0L4 100|M36 0L68 100|M16 64H56',b:'M8 0V100|M8 0H30C62 0 62 48 30 48H8|M30 48C70 48 70 100 30 100H8',c:'M66 20C52-8 6-8 6 50C6 108 52 108 66 80',d:'M8 0V100|M8 0H24C82 0 82 100 24 100H8',e:'M8 0V100|M8 0H54|M8 48H46|M8 100H54',f:'M8 0V100|M8 0H54|M8 48H46',g:'M66 20C52-8 6-8 6 50C6 110 66 112 66 58|M66 58H40',h:'M8 0V100|M62 0V100|M8 48H62',i:'M30 0V100|M10 0H50|M10 100H50',j:'M48 0V72C48 108 10 108 6 76',k:'M8 0V100|M60 0L8 58|M24 42L62 100',l:'M8 0V100H54',m:'M8 0V100|M8 0L40 62L72 0|M72 0V100',n:'M8 0V100|M8 0L60 100|M60 0V100',o:'M38 0C-6 0-6 100 38 100C82 100 82 0 38 0',p:'M8 0V100|M8 0H30C66 0 66 54 30 54H8',q:'M38 0C-6 0-6 100 38 100C82 100 82 0 38 0|M48 70L72 104',r:'M8 0V100|M8 0H30C66 0 66 54 30 54H8|M30 54L60 100',s:'M58 16C46-8 8-4 8 24C8 54 62 44 62 74C62 108 14 108 4 80',t:'M36 0V100|M4 0H68',u:'M8 0V64C8 112 62 112 62 64V0',v:'M4 0L34 100L64 0',w:'M2 0L22 100L42 20L62 100L82 0',x:'M6 0L60 100|M60 0L6 100',y:'M4 0L34 48|M64 0L34 48V100',z:'M6 0H60L6 100H62'};
+const probe=document.createElementNS('http://www.w3.org/2000/svg','path'),glyphs={};
+/* {s: strokes as points 4 apart, b: the box round them} */
+const glyph=c=>glyphs[c]??=(s=>({s,b:boxed(s.flat())}))((c<'a'?TALL:SMALL)[c.toLowerCase()].split('|').map(d=>{probe.setAttribute('d',d);const t=probe.getTotalLength(),n=Math.max(1,Math.ceil(t/4));return range(0,n).map(i=>{const p=probe.getPointAtLength(i*t/n);return[p.x,p.y]})}));
+const openPath=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const wax=(d,c,w=18)=>`<path class="wax" d="${d}" stroke="${c}" stroke-width="${w}"/>`;
+/* a letter placed in the middle of a sheet W wide and H high */
+const placed=(c,W,H)=>{const{s,b}=glyph(c),tail=b.t+b.h>110,from=tail?18:0,k=(H-32)/((tail?151:106)-from),x=W/2-(b.l+b.w/2)*k,y=16-from*k;return{k,y,s:s.map(l=>l.map(p=>[x+p[0]*k,y+p[1]*k]))}};
+const ruled=(W,g)=>`<g fill="none" stroke-width="3"><path d="M0 ${g.y}H${W}" stroke="#a9d3ee"/><path d="M0 ${g.y+50*g.k}H${W}" stroke="#a9d3ee" stroke-dasharray="12 11"/><path d="M0 ${g.y+100*g.k}H${W}" stroke="#ef8f86"/></g>`;
+/* does this look like that letter? Both are scaled into the same box; thin letters keep a minimum width so a wobble is not blown up. */
+const framed=p=>{const b=boxed(p),w=Math.max(b.w,b.h*.32),x=b.l+b.w/2;return{r:w/b.h,p:p.map(q=>[(q[0]-x)/w+.5,(q[1]-b.t)/b.h])}};
+const shapeOf=c=>glyph(c).f??=framed(inked(glyph(c).s).pts);
+const apartFrom=(u,c)=>{const T=shapeOf(c);return Math.max(off(u.p,T.p),off(T.p,u.p))+.12*Math.max(0,Math.abs(Math.log(u.r/T.r))-.35)};
+/* the drawing, turned a little either way if that suits the letter better */
+const closest=(pts,c)=>[0,-.13,.13].map(a=>{const m=Math.cos(a),n=Math.sin(a),u=framed(pts.map(([x,y])=>[x*m-y*n,x*n+y*m]));return{u,d:apartFrom(u,c)}}).reduce((a,b)=>b.d<a.d?b:a);
+const flip=p=>p.map(([x,y])=>[-x,y]);
+/* how lopsided a letter is: 0 for one like o that reads the same back to front */
+const lean=c=>glyph(c).m??=apartFrom(framed(flip(inked(glyph(c).s).pts)),c);
+const isDot=(l,b)=>{const d=boxed(l);return Math.max(d.w,d.h)<b.h*.34&&d.t+d.h<b.t+b.h*.45};
+const isLetter=(z,c)=>{
+  const{t,pts}=inked(z),b=boxed(pts),g=glyph(c),m=inked(g.s).t/Math.max(g.b.w,g.b.h);
+  if(Math.max(b.w,b.h)<60||t>Math.max(b.w,b.h)*m*1.75)return false;
+  if((c==='i'||c==='j')&&!(z.length>1&&z.some(l=>isDot(l,b))))return false;
+  const u=framed(pts).p,T=shapeOf(c).p;if(Math.max(...T.map(p=>Math.min(...u.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])))))>.27)return false;
+  /* nearer to this letter than to any other, and not back to front */
+  const{u:v,d}=closest(pts,c);return d<.105&&d<closest(flip(pts),c).d+.014-Math.min(.013,lean(c)*.8)&&Object.keys(SMALL).map(o=>c<'a'?o.toUpperCase():o).every(o=>o===c||d<apartFrom(v,o)+.012)};
+/* pictures: one for each letter, borrowed from sorting where there is one */
+const PICS={
+ egg:pt('M50 10q28 26 28 50a28 30 0 0 1-56 0q0-24 28-50z','#fff6e6')+pt('M23 52l9-8 9 8 9-8 9 8 9-8 9 8 1 10-10 8-9-8-9 8-9-8-9 8-10-8z','#ff9fb8')+[[38,80],[50,83],[62,80],[42,32],[57,34]].map(([x,y])=>ci(x,y,3.5,'#35b8d8')).join(''),
+ giraffe:rc(40,38,17,56,'#ffc83d',6)+pt('M34 20l-14-4 6 14zM62 20l14-4-6 14z','#ffc83d')+ln('M41 14V5M55 14V5','#9a5b22',4)+ci(41,5,4,'#9a5b22')+ci(55,5,4,'#9a5b22')+rc(30,12,36,34,'#ffc83d',15)+`<ellipse cx="48" cy="42" rx="15" ry="10" fill="#ffe6ae"/>`+ci(39,27,4,'#2b1b45')+ci(57,27,4,'#2b1b45')+ci(43,40,1.8,'#9a5b22')+ci(53,40,1.8,'#9a5b22')+ln('M43 46q5 4 10 0','#3a2430',2.4)+[[45,60,5],[53,70,4.5],[44,80,5],[53,88,4]].map(([x,y,r])=>ci(x,y,r,'#c77a2c')).join(''),
+ juice:ln('M58 26L66 6h12','#e23b2e',5)+pt('M26 24h48l-6 66H32z','#fff')+pt('M28 38h44l-5 48H33z','#ff8a1c')+pt('M28 38h44l-.700 7H28.700z','#ffb45e')+ci(28,28,13,'#ff8a1c')+ci(28,28,9,'#ffc27a')+ln('M28 19v18M20 24l16 8M20 32l16-8','#fff1dc',1.8),
+ mouse:pet('mouse'),
+ nest:[[34,44],[50,38],[66,44]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="15" fill="${['#9fdcf0','#fff1cf','#ffc4d6'][i]}"/>`).join('')+pt('M10 50q40 16 80 0-2 36-40 36T10 50z','#9a6636')+ln('M12 56q38 16 76 0M16 66q34 14 68 0M24 76q26 10 52 0M22 58l14 20M42 62l8 22M62 62l-10 20M80 58L66 78','#6f4522',2.6),
+ orange:ci(50,55,34,'#ff8a1c')+pt('M50 24q6-16 24-14-4 16-24 14z','#4aa743')+ln('M50 26v-8','#7a4a24',4)+`<ellipse cx="37" cy="45" rx="6" ry="9" fill="#fff" opacity=".45" transform="rotate(30 37 45)"/>`+[[58,60],[66,50],[52,74],[40,66],[68,68]].map(([x,y])=>ci(x,y,1.6,'#d96a08')).join(''),
+ queen:`<g transform="translate(6 18) scale(.86)">${head('cat')}</g>`+pt('M26 34l-6-26 16 12L50 4l14 16L80 8l-6 26z','#ffd02e')+rc(26,30,48,7,'#f0a500',2)+ci(20,8,4,'#e23b2e')+ci(50,5,4,'#1f4fd1')+ci(80,8,4,'#e23b2e'),
+ sun:range(0,9).map(i=>`<rect x="46" y="4" width="8" height="17" rx="4" fill="#ffb400" transform="rotate(${i*36} 50 50)"/>`).join('')+ci(50,50,25,'#ffd02e')+ci(42,46,3,'#2b1b45')+ci(58,46,3,'#2b1b45')+ln('M42 56q8 7 16 0','#2b1b45',3),
+ umbrella:ln('M50 46v34q0 10 9 10t9-9','#7a4a24',5)+pt('M8 50Q12 12 50 12t42 38q-7-8-14 0-7-8-14 0-7-8-14 0-7-8-14 0-7-8-14 0-7-8-14 0z','#7b3fc4')+pt('M36 50q2-28 14-38 12 10 14 38-7-8-14 0-7-8-14 0z','#ff9fc4')+ln('M50 12V6','#7a4a24',4),
+ van:pt('M6 30q0-6 6-6h50q6 0 9 5l12 19 8 4q3 2 3 6v14H6z','#1f9e8f')+rc(13,31,18,15,GLASS)+rc(36,31,18,15,GLASS)+pt('M59 31h4l10 16H59z',GLASS)+rc(6,54,88,6,'#fff',0)+ci(90,65,3,'#ffd02e')+whl(27,73,10)+whl(74,73,10),
+ whale:pt('M8 58q0-28 34-28 26 0 34 20 4 6 8-2-10-6-8-16 8 0 11 7 5-7 12-5-1 12-9 17-2 30-40 30Q8 81 8 58z','#3f8fe0')+pt('M10 64q24 10 56 4-6 13-28 13-24 0-28-17z','#dff0ff')+ci(26,53,3.4,'#2b1b45')+ln('M18 62q6 5 12 1','#2b1b45',2.4)+ln('M40 28V14M40 16q-8-10-14-1M40 16q8-10 14-1','#7fd0f0',4),
+ box:pt('M12 40l38-14 38 14-38 15z','#e0a868')+pt('M12 40l38 15v37L12 76z','#c98d4e')+pt('M88 40L50 55v37l38-16z','#a86f35')+pt('M12 40L2 28l38-13 10 11zM88 40l10-12-38-13-10 11z','#d99c58')+pt('M27 46l10 4v12l-10-4z','#fff1cf'),
+ 'yo-yo':ln('M50 34Q42 14 56 2','#4a3d68',2.6)+ci(56,4,4,'none').replace('/>',' stroke="#4a3d68" stroke-width="2.600"/>')+ci(50,62,30,'#e23b2e')+ci(50,62,21,'#ffd02e')+star5(50,62,14,'#1f4fd1'),
+ zebra:pt('M24 34L20 8l18 14zM76 34l4-26-18 14z','#fff')+pt('M42 26q-2-18 8-22 10 4 8 22z','#2b1b45')+rc(24,18,52,50,'#fff',22)+pt('M32 56h36l-4 28q-14 12-28 0z','#fff')+pt('M35 74q15-8 30 0l-2 12q-13 10-26 0z','#4a4358')+ln('M26 32l13 5M25 44l12 2M74 32l-13 5M75 44l-12 2M50 22v14M43 23l2 9M57 23l-2 9M35 62l8 1M65 62l-8 1','#2b1b45',4)+ci(39,50,4,'#2b1b45')+ci(61,50,4,'#2b1b45')+ci(44,80,2,'#fff')+ci(56,80,2,'#fff')};
+const pictOf=w=>PICS[w]||Object.values(THINGS).find(g=>g[w])[w];
+const picture=w=>`<svg class="tg" viewBox="0 0 100 100" aria-hidden="true">${pictOf(w)}</svg>`;
+const ALPHA=Object.fromEntries('apple,ball,cat,dress,egg,frog,giraffe,hat,ice cream,juice,kite,lion,mouse,nest,orange,pig,queen,rabbit,sun,train,umbrella,van,whale,box,yo-yo,zebra'.split(',').map((w,i)=>['abcdefghijklmnopqrstuvwxyz'[i],w]));
+const WORDS='cat car bus hat pig bed ball frog cake tree lion bike'.split(' ');
+const CRAYON=['#e23b2e','#1f4fd1','#7b3fc4','#12805c','#d1357f','#b5530f'],crayonOf=c=>CRAYON[c.toLowerCase().charCodeAt(0)%6];
+const glyphArt=(c,bg)=>{const g=placed(c,320,220);return`<span class="opp a"><svg viewBox="0 0 320 220" aria-hidden="true">${box(bg||'#fffdf6')}${ruled(320,g)}${g.s.map(s=>wax(openPath(s),crayonOf(c),17)).join('')}</svg></span>`};
+const pictArt=(w,i)=>`<span class="opp a"><svg viewBox="0 0 320 220" aria-hidden="true">${box(PALE[i%6])}<g transform="translate(62 12) scale(1.960)">${pictOf(w)}</g></svg></span>`;
+/* a little window on one letter; ink: his own writing, moved and sized to sit where the letter belongs */
+const slot=(c,ink)=>{const{s,b}=glyph(c);let l=s;
+  if(ink){const p=ink.flat(),d=boxed(p),k=b.h/d.h,x=d.l+d.w/2;l=ink.map(q=>q.map(v=>[b.l+b.w/2+(v[0]-x)*k,b.t+(v[1]-d.t)*k]))}
+  return`<svg viewBox="${b.l-9} -10 ${b.w+18} 170" class="${ink?'own':''}" aria-hidden="true">${l.map(q=>wax(openPath(q),ink?crayonOf(c):'#c9bfd8',ink?12:9)).join('')}</svg>`};
+const sheet=(c,side)=>{const H=innerHeight>innerWidth?420:300,g=placed(c,400,H);picks.innerHTML='';
+  yard.innerHTML=`<div class="draw">${side}<div class="mat page"><svg viewBox="0 0 400 ${H}" aria-label="Write here">${ruled(400,g)}<g class="guide"></g><g class="ink"></g></svg></div></div>`;
+  const svg=yard.querySelector('.mat svg');return{c,g,svg,guide:svg.querySelector('.guide'),ink:svg.querySelector('.ink'),col:crayonOf(c),w:Math.max(15,9*g.k)}};
+/* the bear's turn: a crayon writes the letter stroke by stroke */
+const showHow=async({g,svg,ink,col,w})=>{
+  svg.insertAdjacentHTML('beforeend',`<g class="crayon"><g transform="rotate(32)"><path d="M0 0L-10-24H10z" fill="#ffe0b8"/><path d="M0 0L-4.500-10H4.500z" fill="${col}"/><path d="M-10-24H10V-92a10 7 0 0 0-20 0z" fill="${col}"/><path d="M-10-36H10M-10-82H10" stroke="#fff" stroke-width="5" opacity=".7"/></g></g>`);const tip=svg.lastElementChild;
+  for(const s of g.s){
+    ink.insertAdjacentHTML('beforeend',wax('',col,w));const p=ink.lastElementChild;tip.setAttribute('transform',`translate(${s[0]})`);await wait(320);
+    if(calm||s.length<3)p.setAttribute('d',openPath(s));else for(let i=1;i<s.length;i++){p.setAttribute('d',openPath(s.slice(0,i+1)));tip.setAttribute('transform',`translate(${s[i]})`);await wait(32)}
+    await wait(260)}
+  tip.remove()};
+/* his finger. up(line, path) is called when he lifts it; calling the function returned here ends his turn. */
+const finger=({svg,ink,col,w},{down,up})=>{let id=null,l,path;
+  const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+  svg.onpointerdown=e=>{if(id!==null)return;e.preventDefault();id=e.pointerId;try{svg.setPointerCapture(id)}catch(x){}down?.();l=[at(e)];ink.insertAdjacentHTML('beforeend',wax(`M${l[0]}h.1`,col,w));path=ink.lastElementChild};
+  svg.onpointermove=e=>{if(e.pointerId!==id)return;seen=Date.now();const es=e.getCoalescedEvents?.()||[];for(const q of(es.length?es:[e])){const p=at(q),o=l.at(-1);if(Math.hypot(p[0]-o[0],p[1]-o[1])>2)l.push(p)}path.setAttribute('d',openPath(l)+(l.length<2?'h.1':''))};
+  svg.onpointerup=svg.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;seen=Date.now();if(l.length<2)l.push([l[0][0]+.1,l[0][1]]);up(l,path)};
+  return()=>{svg.onpointerdown=svg.onpointermove=svg.onpointerup=svg.onpointercancel=null}};
+const apart=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+/* tracing: one stroke at a time, starting at the green dot. He may lift his finger part way, or do the strokes in another order. */
+const follow=b=>new Promise(f=>{
+  const{g,guide}=b,near=13.5*g.k,left=new Set(g.s.keys()),all=[];let part=[],slip=0;
+  const covers=(ink,s,n)=>s.length<3?ink.some(l=>inked([l]).t<34*g.k&&l.some(p=>apart(p,s[0])<n*1.25)):s.filter(p=>ink.some(l=>l.some(q=>apart(p,q)<n))).length>s.length*.86;
+  const draw=()=>{const k=Math.min(...left);guide.innerHTML=[...left].reverse().map(j=>{const s=g.s[j],on=j===k,d=openPath(s);
+    return s.length<3?`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="${b.w*.62}" fill="${on?'#2f9e44':'#ecd9b4'}"/>${on&&!calm?`<g class="tip" transform="translate(${s[0]})"><g class="bob">${HAND}</g></g>`:''}`
+    :`<path class="spots ${on?'':'later'}" d="${d}"/>${on?`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="13" fill="#2f9e44"/>${calm?'':`<g class="tip"><animateMotion dur="${Math.max(1.8,s.length*.05).toFixed(1)}s" repeatCount="indefinite" path="${d}"/>${HAND}</g>`}`:''}`}).join('')};
+  draw();
+  const end=finger(b,{down:()=>guide.querySelector('.tip')?.remove(),up:(l,path)=>{
+    const pts=inked([l]).pts,k=Math.min(...left),dot=inked([l]).t<8;
+    if(dot&&![...left].some(j=>g.s[j].length<3&&covers([l],g.s[j],near))){path.remove();return draw()}
+    if(pts.filter(p=>g.s.some(s=>s.some(q=>apart(p,q)<near*1.25))).length<pts.length*.66){
+      path.classList.add('fade');setTimeout(()=>path.remove(),500);beep(300,0,.15);draw();if(++slip%2===0)say('Follow the dots with your finger!');return}
+    all.push(l);part.push(l);const was=left.size;
+    if(covers(part,g.s[k],near))left.delete(k);
+    for(const j of[...left])if(covers([l],g.s[j],near)&&pts.filter(p=>g.s[j].some(q=>apart(p,q)<near)).length>pts.length*.7||covers(all,g.s[j],near*.5))left.delete(j);
+    if(left.size<was){part=[];pop(g.s.length-left.size)}
+    if(left.size)return draw();guide.innerHTML='';end();f(all)}})});
+const HAND='<g transform="translate(-24 -2) scale(2.400)"><path d="M8 22c-3-4-6-7-5-8s3 0 4 2V4c0-3 4-3 4 0v6l7 1c3 1 3 3 2 7l-1 4z" fill="#ffe0c2" stroke="#2b1b45" stroke-width="1.500" stroke-linejoin="round"/></g>';
+/* on his own: gives the lines once they look like the letter, or false when he has stopped and they do not */
+const alone=b=>new Promise(f=>{const z=[],r=run;let timer;
+  const end=finger(b,{down:()=>clearTimeout(timer),up:(l,path)=>{
+    const dotted=/[ij]/.test(b.c);if(inked([l]).t<8&&!dotted){path.remove();if(z.length)timer=setTimeout(judge,2400);return}
+    z.push(l);if(isLetter(z,b.c)){end();return f(z)}timer=setTimeout(judge,2400)}});
+  const judge=()=>{if(r!==run)return;if(inked(z).t<70){z.length=0;b.ink.innerHTML='';return}end();f(isLetter(z,b.c)&&z)}});
+/* one letter on one sheet. how: 'trace' or 'write'; a wrong try brings the dots out to help. */
+const penning=async(c,how,side,q)=>{const b=sheet(c,side);prompt_(q);
+  let z=how==='trace'?await follow(b):await alone(b);
+  if(!z){ask='';b.ink.classList.add('fade');beep(300,0,.2);await say('Ooh, good try!');b.ink.innerHTML='';b.ink.classList.remove('fade');prompt_('Follow the dots with your finger!');z=await follow(b)}
+  ask='';ding();b.ink.classList.add('pop');b.z=z;return b};
+const cheers=()=>one(PRAISE.filter(x=>!/found/.test(x)));
+const learn=c=>async()=>{const C=c.toUpperCase(),w=ALPHA[c.toLowerCase()],line=`${C} is ${C==='X'?'in':'for'} ${w}!`,side=`<div class="side"><div class="model">${picture(w)}</div><div class="slots">${slot(c)}</div></div>`;
+  dots(0,3);let b=sheet(c,side);await say(`This is the letter ${C}! ${line}`);const said=say('Watch me!');await showHow(b);await said;await wait(500);
+  await penning(c,'trace',side,'Now you try! Follow the dots with your finger!');await say(cheers());
+  for(let k=1;k<3;k++){dots(k,3);b=await penning(c,'write',side,`Can you write the letter ${C}?`);if(k<2)await say(cheers())}
+  yard.querySelector('.slots').innerHTML=slot(c,b.z);bump(yard.querySelector('.model'),'cheer');await say(`${cheers()} ${line}`);await wait(300)};
+const spell=async(w,traceFirst=true)=>{const own=[],n=w.length,side=k=>`<div class="side"><div class="model">${picture(w)}</div><div class="slots">${[...w].map((c,i)=>`<span class="${i===k?'now':''}">${slot(c,own[i])}</span>`).join('')}</div></div>`;
+  for(const how of traceFirst?['trace','write']:['write']){own.length=0;
+    for(let k=0;k<n;k++){if(traceFirst)dots((how==='write'?n:0)+k,2*n);
+      const b=await penning(w[k],how,side(k),how==='trace'?(k?'Follow the dots with your finger!':`Let's write ${w}! Follow the dots with your finger!`):k?`Can you write ${w}?`:`Now you try! Can you write ${w}?`);
+      own[k]=b.z;yard.querySelectorAll('.slots span')[k].innerHTML=slot(w[k],b.z);await say(`${w[k].toUpperCase()}!`)}
+    /* read it back, letter by letter, in his own writing */
+    if(how==='write'){const s=[...yard.querySelectorAll('.slots span')];s.forEach(e=>e.classList.remove('now'));for(let k=0;k<n;k++){bump(s[k],'cheer');await say(`${w[k].toUpperCase()}!`)}}
+    bump(yard.querySelector('.model'),'cheer');await say(`This is a ${w}!${how==='write'?' '+cheers():''}`);await wait(200)}};
+const SETS={abc:'abc',ABC:'ABC',word:'Words'};
+for(const s of['abc','ABC'])L.push(...Object.keys(ALPHA).map((x,i)=>{const c=s==='abc'?x:x.toUpperCase();return{id:'w-'+c,group:'w',set:s,name:ALPHA[x],art:glyphArt(c)+pictArt(ALPHA[x],i),play:learn(c)}}));
+L.push(...WORDS.map((w,i)=>({id:'w-'+w,group:'w',set:'word',word:w,name:w,art:pictArt(w,i),play:()=>spell(w)})));
+const WMIX={id:'w-mix',group:'mix',cat:'w',name:'Mix them up',play:async()=>{const s=S.set||'abc',d=L.filter(l=>l.set===s),k=d.filter(l=>S.done[l.id]);
+  if(s==='word'){for(const l of mix(k.length>1?k:d).slice(0,2))await spell(l.word,false);return}
+  const m=mix(k.length>4?k:d.slice(0,5)).slice(0,5);for(let i=0;i<m.length;i++){dots(i,m.length);const c=m[i].id.slice(2);await penning(c,'write',`<div class="side"><div class="model">${picture(m[i].name)}</div><div class="slots">${slot(c)}</div></div>`,`Can you write the letter ${c.toUpperCase()}?`);await say(cheers())}}};
+L.push(WMIX);
+/* after a small letter, offer a word as soon as he knows all its letters */
+const nextWriting=l=>{const s=l.set||S.set||'abc',open=t=>L.find(x=>x.set===t&&!S.done[x.id]);return s!=='ABC'&&L.find(x=>x.word&&!S.done[x.id]&&[...x.word].every(c=>S.done['w-'+c]))||open(s)||open('word')||open('abc')||open('ABC')};
+const CATS={n:{title:'Numbers',colour:'#1f5fc4',mix:NMIX},o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX},d:{title:'Shapes',colour:'#b5530f',mix:DMIX},w:{title:'Writing',colour:'#2c7a4b',mix:WMIX}};
 for(const[k,v]of Object.entries({opp1:['hot','big','up'],opp2:['fast','day','full'],opp3:['happy','open','wet']}))if(S.done[k]){v.forEach(p=>S.done['o-'+p]=1);delete S.done[k]}
 /* numbers finished in the first version of the lessons stay lit on the chart */
 for(const[k,a,b]of[['warm',1,20],['tens',1,10],['n2',21,30],['cross',1,1],['n3',31,40],['n4',41,50],['ten',1,1],['odd',1,1],['twins',1,1]])if(S.done[k]){range(a,b).forEach(n=>S.met[n]=1);delete S.done[k]}
@@ -832,23 +966,23 @@ let cur;
 const stop=()=>{run++;stop.held=false;tape.onended=null;tape.pause();ask='';talking=0;host.classList.remove('talk','yay');if(synth)synth.cancel()};
 const dots=(k,n)=>$('steps').innerHTML=n?`<div class="dots">${range(1,n).map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`:'';
 const enter=()=>{$('home').hidden=$('cat').hidden=true;$('play').hidden=false;scrollTo(0,0);yard.innerHTML=picks.innerHTML=''};
-const go=async l=>{stop();cur=l;enter();dots();await l.play();cheer(l)};
+const go=async l=>{stop();cur=l;if(l.set&&S.set!==l.set){S.set=l.set;save()}enter();dots();await l.play();cheer(l)};
 const chart=(on,show)=>{yard.innerHTML=`<div class="chart">${range(1,100).map(n=>`<button data-n="${n}" aria-label="${word(n)}" class="${on.has(n)?'lit':''}">${digits(n)}</button>`).join('')}</div>`;picks.innerHTML='';
   const c=[...yard.querySelectorAll('.chart button')];
   c.forEach((b,i)=>b.onclick=()=>{c.forEach((x,j)=>{x.classList.toggle('col',j%10===i%10);x.classList.toggle('now',j===i)});pop(i%10);say(word(i+1))});return c};
 const confetti=()=>{for(let i=0;i<40;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${one(['#e23b2e','#ffd02e','#1f4fd1','#fff','#7b3fc4'])};animation-delay:${Math.random()*.8}s`;document.body.append(e);setTimeout(()=>e.remove(),3600)}};
-const nextIn=g=>L.find(l=>l.group===g&&!S.done[l.id]), catOf=l=>l.cat||l.group, nextOf=l=>l?nextIn(catOf(l)):Object.keys(CATS).map(nextIn).find(Boolean);
+const nextIn=g=>L.find(l=>l.group===g&&!S.done[l.id]), catOf=l=>l.cat||l.group, nextOf=l=>l?catOf(l)==='w'?nextWriting(l):nextIn(catOf(l)):Object.keys(CATS).map(nextIn).find(Boolean);
 const after=l=>{const n=nextOf(l)||(!l.cat?(g=>g[(g.indexOf(l)+1)%g.length])(L.filter(x=>x.group===l.group)):null);picks.innerHTML=`<div class="partybtns">${n?'<button class="big" id="pn">Next</button>':''}<button class="big" id="pa">Again</button><button class="big" id="ph">${CATS[catOf(l)].title}</button></div>`;
   if(n)$('pn').onclick=()=>go(n);$('pa').onclick=()=>go(l);$('ph').onclick=out;return n};
 const cheer=async l=>{const fresh=!S.done[l.id];dots();S.done[l.id]=1;save();tada();confetti();after(l);await say(nextOf(l)||l.cat||!fresh?'Yay! You did it!':'Wow! You did every single one! Hooray for you!')};
-const tiles=(g,nx)=>'<ul>'+L.filter(l=>l.group===g).map(l=>`<li><button class="stop ${l===nx?'next':''}" data-id="${l.id}"><span class="art">${l.art}</span><span>${l.name}</span>${S.done[l.id]?'<svg class="flag" viewBox="0 0 24 24" role="img" aria-label="Finished"><circle cx="12" cy="12" r="12" fill="#ffd02e"/><g transform="translate(3 3) scale(.75)">'+STAR+'</g></svg>':''}</button></li>`).join('')+'</ul>';
+const tiles=(g,nx,set)=>'<ul>'+L.filter(l=>l.group===g&&l.set===set).map(l=>`<li><button class="stop ${l===nx?'next':''}" data-id="${l.id}"><span class="art">${l.art}</span><span>${l.name}</span>${S.done[l.id]?'<svg class="flag" viewBox="0 0 24 24" role="img" aria-label="Finished"><circle cx="12" cy="12" r="12" fill="#ffd02e"/><g transform="translate(3 3) scale(.75)">'+STAR+'</g></svg>':''}</button></li>`).join('')+'</ul>';
 const wire=()=>document.querySelectorAll('.stop[data-id]').forEach(b=>b.onclick=()=>go(by(b.dataset.id)));
 let place='home';
 const out=()=>CATS[place]?category(place):home();
-const category=g=>{place=g;$('catName').textContent=CATS[g].title;$('cat').style.background=CATS[g].colour;stop();cur=null;$('play').hidden=$('home').hidden=true;$('cat').hidden=false;$('pairs').className=g==='n'?'few':g==='d'?'few four':'';$('pairs').innerHTML=tiles(g,nextIn(g));wire()};
+const category=g=>{place=g;$('catName').textContent=CATS[g].title;$('cat').style.background=CATS[g].colour;stop();cur=null;$('play').hidden=$('home').hidden=true;$('cat').hidden=false;$('pairs').className=g==='n'?'few':g==='d'?'few four':g==='w'?'write':'';const set=g==='w'?S.set||'abc':undefined;$('pairs').innerHTML=(set?`<div class="tabs">${Object.entries(SETS).map(([k,t])=>`<button data-set="${k}" aria-pressed="${k===set}">${t}</button>`).join('')}</div>`:'')+tiles(g,set?L.find(l=>l.set===set&&!S.done[l.id]):nextIn(g),set);wire();document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.set=b.dataset.set;save();pop();category('w')})};
 const home=()=>{place='home';stop();$('play').hidden=$('cat').hidden=true;$('home').hidden=false;cur=null;
-  $('stops').innerHTML=`<h2>Numbers</h2><button class="wide" id="toNum" style="background:${CATS.n.colour}"><span class="fan">${Object.keys(GAMES).map(nCard).join('')}${numArt(20,'chick','#ffdcb8')}</span><span>5 games, like Fill the bus and Number train</span></button><h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button><h2>Shapes</h2><button class="wide" id="toDraw" style="background:${CATS.d.colour}"><span class="fan">${['circle','star','square','heart','triangle','diamond'].map(shapeArt).join('')}</span><span>Draw ${Object.keys(SHAPES).length} biscuit shapes with a finger</span></button>`;
-  for(const[id,g]of[['toNum','n'],['toOpp','o'],['toEmo','e'],['toCat','s'],['toDraw','d']])$(id).onclick=()=>{category(g);scrollTo(0,0)}};
+  $('stops').innerHTML=`<h2>Numbers</h2><button class="wide" id="toNum" style="background:${CATS.n.colour}"><span class="fan">${Object.keys(GAMES).map(nCard).join('')}${numArt(20,'chick','#ffdcb8')}</span><span>5 games, like Fill the bus and Number train</span></button><h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button><h2>Shapes</h2><button class="wide" id="toDraw" style="background:${CATS.d.colour}"><span class="fan">${['circle','star','square','heart','triangle','diamond'].map(shapeArt).join('')}</span><span>Draw ${Object.keys(SHAPES).length} biscuit shapes with a finger</span></button><h2>Writing</h2><button class="wide" id="toWrite" style="background:${CATS.w.colour}"><span class="fan">${glyphArt('a')+glyphArt('B')+glyphArt('c')+['cat','car','bus'].map(pictArt).join('')}</span><span>Letters a to z, then words like cat and car</span></button>`;
+  for(const[id,g]of[['toNum','n'],['toOpp','o'],['toEmo','e'],['toCat','s'],['toDraw','d'],['toWrite','w']])$(id).onclick=()=>{category(g);scrollTo(0,0)}};
 $('ride').innerHTML=busArt(10);$('ride').classList.add('bus','full');
 $('go').onclick=()=>{const l=nextOf()||L[0];place=catOf(l);go(l)};
 $('back').onclick=out;$('catBack').onclick=()=>{home();scrollTo(0,0)};$('mixUp').onclick=()=>go(CATS[place].mix);
