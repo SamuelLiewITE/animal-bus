@@ -2,7 +2,7 @@
 
 A narrated, animated learning game for young children. It runs in any modern web browser, with nothing to install.
 
-- **Numbers:** counting to 50, tens and ones, odd and even, and a hundred chart
+- **Numbers:** five quick games (fill the bus, find the number, number train, which has more, find a buddy) that grow from 20 to 100, and a hundred chart
 - **Opposites:** 36 animated pairs, such as hot and cold
 - **Emotions:** 16 animated feelings, such as happy and sad
 - **Categories:** 48 pictures to sort, such as vehicles, plants and buildings

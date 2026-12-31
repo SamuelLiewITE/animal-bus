@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Animal bus numbers</title>
-<meta name="claude:search" content="A spoken number game for young children. Animals board buses of ten to teach counting to 50, tens and ones, crossing to the next ten, odd and even, and telling thirteen from thirty. Each lesson shows, lets the child join in, then asks a few gentle questions. Also teaches opposites with 36 animated pairs such as hot and cold, emotions with 16 animated faces, and sorting 48 pictures into categories such as vehicles, plants and buildings. Includes a hundred chart that lights up. Bright cartoon road scene; early maths learning game.">
+<meta name="claude:search" content="A spoken learning game for young children. Five number games: fill the bus, find the number, number train, which has more, and find a buddy for odd and even, growing from 20 to 100. Also teaches opposites with 36 animated pairs such as hot and cold, emotions with 16 animated faces, and sorting 48 pictures into categories such as vehicles, plants and buildings. Includes a hundred chart that lights up. Bright cartoon road scene; early learning game.">
 <meta name="description" content="A narrated, animated game about numbers, opposites, emotions and categories for young children.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
@@ -35,8 +35,6 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 .stops ul{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .stop{width:100%;height:100%;background:var(--paper);border-radius:22px;padding:12px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;box-shadow:0 6px 0 #2b1b4580;text-align:center;line-height:1.15}
 .stop .art{height:84px;width:100%;display:flex;align-items:center;justify-content:center;gap:4px;font-size:38px;font-weight:800;white-space:nowrap}
-.art .bus{width:112px}.art .an{width:44px}.art i{width:26px}
-.stop.locked{background:#b9aed0}.stop.locked .art{opacity:.45}
 .stop .flag{position:absolute;right:-6px;top:-10px;width:42px}
 .stop.next{outline:6px solid var(--sun)}
 .foot{max-width:1100px;margin:26px auto 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
@@ -47,20 +45,11 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 #play{min-height:100%;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 30% 100%,var(--grass) 99.8%,#0000) 0 100%/100% 100% no-repeat,radial-gradient(90% 66% at 90% 100%,#8fd07a 99.8%,#0000) 0 100%/100% 100% no-repeat,var(--sky)}
 .bar{display:flex;gap:12px;align-items:center;padding:12px 16px;justify-content:space-between}
 .steps{display:flex;gap:8px;align-items:center}
-.steps>i{width:44px;height:44px;border-radius:50%;background:#ffffff66;display:grid;place-items:center}
-.steps>i svg{width:26px}
-.steps>i.on{background:var(--sun);transform:scale(1.15)}
 .grp{display:flex;gap:10px}
 #yard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4px 16px;width:100%;max-width:1100px;margin:auto}
 .num{background:var(--paper);border-radius:24px;padding:4px 30px 0;font-size:clamp(64px,11vh,110px);line-height:1.1;font-weight:800;min-width:130px;text-align:center;box-shadow:0 6px 0 #2b1b4530}
-.num.blank{visibility:hidden}
 .t{color:var(--red)}.o{color:var(--blue)}
 b{font-weight:800}
-.scene{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;width:100%}
-.buses{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;flex:0 1 auto;width:var(--w)}
-.buses .bus{width:var(--bw)}
-.walk{display:grid;grid-template-columns:repeat(5,clamp(44px,8.4vw,74px));gap:8px 6px}
-.walk.two{grid-template-columns:repeat(10,minmax(0,74px));max-width:800px;width:100%}
 .bus,.an{display:block;position:relative}
 .bus .pass{opacity:0}.bus .in .pass{opacity:1}
 .bus .sign{opacity:0}.bus.full .sign{opacity:1}
@@ -71,13 +60,28 @@ b{font-weight:800}
 .pulse{animation:pulse .5s ease-in-out}
 .hint{animation:hint .9s ease-in-out infinite alternate}
 .hint::after{content:"";position:absolute;inset:-7px;border:6px solid var(--sun);border-radius:20px;pointer-events:none}
-.dim{opacity:.6}.dim.hint{opacity:1}
-.counted::before{content:"";position:absolute;inset:auto 5% -5px;height:9px;border-radius:9px;background:var(--sun)}
-.herd{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px;max-width:860px}
-.pair{display:flex;gap:18px;padding:12px;border-radius:30px;border:5px solid transparent;transition:gap .4s,background .4s}
-.pair .an{width:clamp(52px,9vw,84px)}
-.pair.join{gap:0;background:var(--sun)}
+.herd{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;max-width:1000px}
+.pair{display:flex;gap:26px;padding:10px 14px;border-radius:34px;border:5px solid transparent;transition:gap .4s,background .4s;position:relative;cursor:pointer}
+.pair .an{width:clamp(56px,min(11vw,13vh),112px)}.lots .an{width:clamp(38px,min(8vw,9vh),78px)}
+.pair.join{gap:0;background:var(--sun)}.pair.join .an+.an{margin-left:-12px}
 .pair.solo{background:#fff;border:5px dashed var(--blue)}
+.love{position:absolute;width:34px;left:calc(50% - 17px);top:-12px;transform:scale(0);transition:transform .4s .2s cubic-bezier(.4,1.8,.5,1)}.join .love{transform:none}
+
+/* number games */
+.depot{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,3vh,30px);width:100%}
+.lane{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,24px);width:100vw;padding:0 12px;background:linear-gradient(#0000 82%,var(--road) 0)}
+.lane .num{align-self:center;flex:none;position:relative;z-index:2}
+.lane .main{width:min(46vw,54vh,480px);flex:none}.lane .main .sign{opacity:1}.lane .main.roll{animation-duration:.6s}.fleet{display:grid;grid-template-columns:repeat(2,1fr);width:min(26vw,250px);gap:4px 8px}.fleet .bus:only-child{grid-column:1/3}
+.crowd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px}.crowd .an{width:clamp(48px,min(8.4vw,12vh),96px)}
+.off{opacity:.18}.duo.show .word{visibility:visible}
+.rail{width:100vw;padding:0 8px 0;display:flex;justify-content:center;background:linear-gradient(#0000 calc(100% - 12px),#2b1b45 0 calc(100% - 6px),#8a5a34 0);padding-bottom:9px;overflow:hidden}
+.train{--c:min(17.5vw,27vh,190px);display:flex;align-items:flex-end;padding-top:20px}.engine{width:calc(var(--c)*150/130)}.wagon{width:var(--c);position:relative;display:block}
+.wagon .no{position:absolute;inset:38% 12% 22%;display:grid;grid-auto-flow:column;place-content:center;align-items:center;font-size:calc(var(--c)*.42);line-height:1}.wagon .no b{padding-top:.1em}.gap .no{color:#b98500}
+.wagon.now{animation:hop .5s ease-in-out infinite alternate}
+.pick.oe{padding:12px 30px 4px}.pick.oe .an{width:clamp(40px,8vh,64px)}.pick.oe .cap{font-size:32px}
+.few ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.few .stop{padding:14px 14px 10px;font-size:26px;border-radius:30px}.few .stop .art{height:auto}#cat .few .art .opp:only-child{width:100%;border-radius:20px}
+@media(max-width:600px) and (orientation:portrait){.few ul{grid-template-columns:repeat(2,minmax(0,1fr))}.few .stop{font-size:18px;padding:8px}.lane{flex-wrap:wrap}.lane .num{font-size:60px}.lane .main{width:min(72vw,36vh)}.fleet{width:26vw}.lane:has(.fleet) .main{width:58vw}.train{--c:min(23vw,27vh)}.crowd .an{width:min(15vw,11vh)}.pair .an{width:min(15vw,10vh)}.lots .an{width:min(10vw,8vh)}}
+@media(max-height:480px) and (orientation:landscape){#play .hostrow{display:none}#play{padding-bottom:10px}#play #yard{gap:6px}.bar{padding-bottom:0}.herd{gap:8px 10px}.pair{padding:8px}.num{font-size:44px;min-width:80px;padding:2px 16px 0}.lane .main{width:min(40vw,62vh)}.crowd .an{width:min(7vw,15vh)}.pick{min-height:64px;font-size:40px;min-width:84px}.pick.oe{padding:4px 18px 0}.pick.oe .an{width:28px}.pick.oe .cap{font-size:20px}.train{--c:min(15vw,34vh)}.pair .an{width:min(7vw,14vh)}.lots .an{width:min(5vw,11vh)}}
 #picks{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;padding:6px 16px;min-height:0}
 .pick{background:var(--paper);border-radius:26px;min-width:112px;min-height:100px;padding:6px 20px;font-size:62px;line-height:1.1;font-weight:800;box-shadow:0 7px 0 #2b1b4555;position:relative;display:grid;place-items:center}
 .pick .bus{width:clamp(90px,21vw,190px)}
@@ -91,7 +95,6 @@ b{font-weight:800}
 #host.talk .mouth{animation:talk .22s infinite alternate}
 #cap{background:var(--paper);border-radius:22px 22px 22px 4px;padding:12px 20px;font-size:clamp(19px,2.8vw,26px);line-height:1.25;flex:1;min-height:58px;margin-bottom:14px}
 .dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#ffffff80}.dots i.on{background:var(--sun)}
-.ear{width:130px;height:130px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 6px 0 #2b1b4540}.ear svg{width:74px}
 
 /* opposites: one drawing per pair; class a or b on .opp moves it between the two */
 .opp{display:block;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 8px 0 #2b1b4540;border:7px solid var(--paper)}
@@ -214,9 +217,10 @@ dialog p{margin:10px 0}
 @keyframes zoom{from{transform:translateX(70px)}to{transform:translateX(-90px)}}
 @keyframes creep{to{transform:translateX(46px)}}
 @keyframes yay{to{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes hop{to{transform:translateY(-12px)}}
 @keyframes talk{to{transform:scaleY(2.6)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
-@media(max-width:600px){.partybtns .big{font-size:21px;padding:8px 20px 6px;min-height:52px}.stops ul{grid-template-columns:repeat(2,minmax(0,1fr))}.walk.two{grid-template-columns:repeat(5,minmax(0,52px));justify-content:center}.poster .ride{width:70vw}.round{width:52px;height:52px}.steps>i{width:36px;height:36px}.bar{padding:10px;gap:6px}.grp{gap:6px}.pick{min-width:94px;min-height:84px;font-size:50px;padding:6px 12px}}
+@media(max-width:600px){.partybtns .big{font-size:21px;padding:8px 20px 6px;min-height:52px}.stops ul{grid-template-columns:repeat(2,minmax(0,1fr))}.poster .ride{width:70vw}.round{width:52px;height:52px}.bar{padding:10px;gap:6px}.grp{gap:6px}.pick{min-width:94px;min-height:84px;font-size:50px;padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
 </style>
 </head>
@@ -256,7 +260,6 @@ dialog p{margin:10px 0}
     <div class="steps" id="steps"></div>
     <div class="grp">
       <button class="round" id="again" aria-label="Say it again"></button>
-      <button class="round" id="skip" aria-label="Skip ahead"><svg viewBox="0 0 24 24"><path fill="#2b1b45" d="M3 3l10 9-10 9zM13 3l8 9-8 9z"/></svg></button>
     </div>
   </div>
   <div id="yard"></div>
@@ -266,13 +269,13 @@ dialog p{margin:10px 0}
 
 <dialog id="adult" aria-labelledby="ah">
   <h2 id="ah">For grown-ups</h2>
-  <p>Every lesson shows him first, then he joins in, then he answers a few questions. A wrong answer starts a count together. Nothing is timed or scored.</p>
-  <p>The two arrows in a lesson skip to the next part. Red digits are tens; blue digits are ones.</p>
+  <p>Every game asks a question straight away. After a wrong answer, Driver Bear helps and he tries again. Nothing is timed or scored.</p>
+  <p>Red digits are tens; blue digits are ones. Each number game moves up a level after a round with no more than one wrong tap.</p>
   <p id="novoice" hidden><b>No spoken voice was found on this device.</b> You can read the speech bubble aloud, or try another browser.</p>
   <label for="voice">Voice <select id="voice"></select></label>
   <label for="rate">Speed <select id="rate"><option value=".7">Slow</option><option value=".85">Gentle</option><option value="1">Normal</option></select></label>
   <label><input type="checkbox" id="fx"> Sound effects</label>
-  <label><input type="checkbox" id="open"> Open all number lessons now</label>
+  <label for="top">Numbers <select id="top"><option value="">Get harder as he plays</option><option value="0">Up to 20</option><option value="1">Up to 50</option><option value="2">Up to 100</option></select></label>
   <p>Progress is kept in this browser only.</p>
   <div class="acts"><button id="reset">Start progress over</button><button class="done" id="shut">Done</button></div>
 </dialog>
@@ -314,21 +317,22 @@ document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="
 const pic=i=>`<svg viewBox="0 0 92 140" aria-hidden="true"><use href="#a-${K[i%10]}"/></svg>`;
 const animal=(i,c='')=>`<button class="an ${c}" aria-label="${K[i%10]}">${pic(i)}</button>`;
 const still=i=>`<span class="an">${pic(i)}</span>`;
-const busArt=n=>`<svg viewBox="0 0 310 206" aria-hidden="true">
+const busIn=n=>`
  <ellipse cx="155" cy="196" rx="146" ry="9" fill="#2b1b45" opacity=".25"/>
  <rect class="body" x="8" y="22" width="294" height="156" rx="26" fill="#f47b20"/>
  <path d="M8 150h294v4a24 24 0 0 1-24 24H32a24 24 0 0 1-24-24z" fill="#2b1b45" opacity=".18"/><rect x="26" y="27" width="258" height="6" rx="3" fill="#fff" opacity=".4"/>
  ${range(0,9).map(i=>`<g class="seat${i<n?' in':''}"><rect x="${21+(i%5)*48}" y="${40+(i/5|0)*56}" width="43" height="48" rx="9" fill="#bdeef5"/><use class="pass" href="#h-${K[i]}" x="${22+(i%5)*48}" y="${47+(i/5|0)*56}" width="41" height="41"/></g>`).join('')}
  <rect x="264" y="96" width="31" height="48" rx="8" fill="#bdeef5"/><circle cx="294" cy="160" r="7" fill="#ffd02e"/>
  <g class="sign"><rect x="122" y="0" width="66" height="36" rx="10" fill="#ffd02e"/><text x="155" y="29" text-anchor="middle" font-size="32" font-weight="800" fill="#2b1b45">10</text></g>
- ${[70,238].map(x=>`<circle cx="${x}" cy="178" r="23" fill="#2b1b45"/><circle cx="${x}" cy="178" r="10" fill="#d9d2e8"/>`).join('')}</svg>`;
+ ${[70,238].map(x=>`<circle cx="${x}" cy="178" r="23" fill="#2b1b45"/><circle cx="${x}" cy="178" r="10" fill="#d9d2e8"/>`).join('')}`;
+const busArt=n=>`<svg viewBox="0 0 310 206" aria-hidden="true">${busIn(n)}</svg>`;
 const busTag=(n,c='',tag='button')=>`<${tag} class="bus ${n>9?'full':''} ${c}" ${tag==='button'?`aria-label="Bus with ${n} animals"`:''}>${busArt(n)}</${tag}>`;
 const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2b1b45" d="M2 8v8h5l7 6V2L7 8z"/><path d="M17 8q3 4 0 8M20 5q5 7 0 14" fill="none" stroke="#2b1b45" stroke-width="2.2" stroke-linecap="round"/></svg>';
 $('again').innerHTML=EAR;
 host.innerHTML=`<svg viewBox="0 0 100 140" role="img" aria-label="Driver Bear">${bodyOf('bear')}${head('bear')}<path d="M22 32q28-34 56 0z" fill="#1f4fd1"/><path d="M18 31h64q2 7-6 7H24q-8 0-6-7z" fill="#163a9c"/><circle cx="50" cy="22" r="5" fill="#ffd02e"/></svg>`;
 
 /* saved */
-let S={done:{},rate:.85,fx:true,open:false,voice:''};
+let S={done:{},rate:.85,fx:true,top:'',lv:{},met:{},voice:''};
 try{S={...S,...JSON.parse(localStorage.getItem('animal-bus')||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem('animal-bus',JSON.stringify(S))}catch(e){}};
 
@@ -373,8 +377,6 @@ const say=t=>{
     cut?.();cut=end;tape.onended=null;tape.pause();const busy=synth&&(synth.speaking||synth.pending);if(synth)synth.cancel();
     if(busy)timer=setTimeout(()=>part(0),40);else part(0);
   })};
-/* leave a gap for him to say it, then cheer */
-const echo=async n=>{await say(`Can you say ${word(n)}?`);await wait(1700);await say(`${word(n)}! Yay! Good job!`)};
 const beep=(f,at=0,len=.14,type='sine')=>{if(!S.fx)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+len);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}};
 const pop=(n=0)=>beep(360+n*28), ding=()=>{beep(660);beep(880,.12,.25)}, tada=()=>[523,659,784,1047].forEach((f,i)=>beep(f,i*.13,.3,'triangle'));
@@ -384,16 +386,6 @@ addEventListener('pointerdown',()=>seen=Date.now(),true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){synth?.cancel();stop.held=!tape.paused&&!tape.ended;tape.pause()}else if(stop.held){stop.held=false;tape.play().catch(()=>{})}});
 
 /* stage */
-const setNum=n=>{const e=yard.querySelector('.num');if(!e)return;e.classList.toggle('blank',n==null);e.innerHTML=n==null?'0':digits(n)};
-const scene=(t,o,num,cls='')=>{
-
-  yard.innerHTML=`<div class="num"></div><div class="scene"><div class="buses" ${t?'':'hidden'}>${range(1,t).map(()=>busTag(10)).join('')}</div><div class="walk ${cls}">${range(0,o-1).map(i=>animal(i)).join('')}</div></div>`;
-  setNum(num);sizeBuses();picks.innerHTML='';
-  return{buses:[...yard.querySelectorAll('.bus')],an:[...yard.querySelectorAll('.an')]}};
-const sizeBuses=()=>{const b=yard.querySelector('.buses');if(!b)return;const n=b.children.length,cols=n<4?n:3;b.hidden=!n;
-  const w=n===1?300:n===2?210:165;b.style.setProperty('--w',`min(100%,${cols*w+(cols-1)*10+2}px)`);b.style.setProperty('--bw',n===1?'100%':`calc(${100/cols}% - 8px)`)};
-const addBus=n=>{const b=yard.querySelector('.buses');b.insertAdjacentHTML('beforeend',busTag(n,'roll'));sizeBuses();beep(180,0,.35,'triangle');return b.lastElementChild};
-const addAnimal=i=>{const w=yard.querySelector('.walk');w.insertAdjacentHTML('beforeend',animal(i,'pop'));pop(i);return w.lastElementChild};
 const bump=(e,c='pulse')=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
 const hop=async(a,bus,i)=>{
   a.classList.add('fly');const seat=bus.querySelectorAll('.seat')[i],p=a.getBoundingClientRect(),q=seat.getBoundingClientRect(),x=q.x+q.width/2-p.x-p.width/2,y=q.y+q.height/2-p.y-p.height*.35,s=q.width/p.width;
@@ -401,84 +393,12 @@ const hop=async(a,bus,i)=>{
   if(!calm)a.animate([{transform:'none'},{transform:`translate(${x/2}px,${Math.min(y,0)-60}px)`,offset:.5},{transform:`translate(${x}px,${y}px) scale(${s})`}],{duration:480,easing:'ease-in-out'});
   await wait(calm?80:460);a.classList.add('gone');seat.classList.add('in');
   if(bus.querySelectorAll('.in').length===10){bus.classList.add('full');bump(bus);ding()}};
-const board=async(an,bus)=>{await Promise.all(an.map(async(a,i)=>{await wait(i*170);await hop(a,bus,i)}))};
-const tapEach=(els,fn)=>new Promise(f=>{const left=[...els];let n=0;left[0].classList.add('hint');
-  els.forEach(e=>e.onclick=()=>{const i=left.indexOf(e);if(i<0)return;left.splice(i,1);e.classList.remove('hint');const p=fn(e,++n);if(left[0])left[0].classList.add('hint');else{ask='';f(p)}})});
-const count=async(s,from=0)=>{let n=from;for(const b of s.buses){n+=10;bump(b);setNum(n);pop(n/10);await say(word(n))}for(const a of s.an){n++;bump(a);a.classList.add('counted');setNum(n);pop(n%10);await say(word(n))}await wait(250);return n};
-
-/* questions */
+/* games */
+let slips=0; /* wrong taps in this round */
+const L=[];
 const PRAISE=['Yay! You did it!','Wow! You found it!','Hooray! Good job!','Yes, yes, yes!','Woo-hoo! Super job!'];
-const question=async({text,view,opts,right,teach,name})=>{
-  const show=()=>{view();picks.innerHTML=opts.map(o=>`<button class="pick" data-v="${o.v}" aria-label="${o.name||o.v}">${o.html}</button>`).join('')};
-  show();prompt_(text);
-  for(;;){
-    const b=await new Promise(f=>picks.querySelectorAll('.pick').forEach(e=>e.onclick=()=>f(e)));
-    picks.querySelectorAll('.pick').forEach(e=>e.onclick=null);ask='';
-    if(b.dataset.v===String(right)){picks.querySelectorAll('.pick').forEach(e=>e.classList.remove('hint'));b.classList.add('yes');ding();await say(`${one(PRAISE)} ${name||word(right)}!`);await wait(300);return}
-    b.classList.add('no');const kept=[...picks.children];
-    await say("Ooh, good try! Let's look together!");await teach();picks.replaceChildren(...kept);
-    const ok=picks.querySelector(`[data-v="${right}"]`);ok.classList.add('hint');prompt_(`It's ${name||word(right)}! Can you tap it?`);
-  }};
-const near=(n,max=50)=>{const sw=(n%10)*10+(n/10|0),c=[...new Set([sw,...mix([n-10,n+10,n+1,n-1])])].filter(x=>x!==n&&x>9&&x<=max).slice(0,2);return mix([n,...c]).map(v=>({v,html:digits(v).replace(/^/,'<span>')+'</span>',name:word(v)}))};
-const teachN=n=>async()=>{await count(scene(n/10|0,n%10))};
-const qSee=n=>({text:'Ooh, look! How many animals?',view:()=>scene(n/10|0,n%10),opts:near(n),right:n,teach:teachN(n)});
-const qHear=n=>({text:`Can you find ${word(n)}?`,view:()=>{yard.innerHTML=`<button class="ear" aria-label="Hear it again">${EAR}</button>`;yard.firstChild.onclick=()=>ask&&say(ask)},opts:near(n),right:n,teach:teachN(n)});
-const qNext=(n,max=50)=>({text:`Look! It's ${word(n)}! What comes next?`,view:()=>scene(n/10|0,n%10,n),opts:near(n+1,max),right:n+1,teach:()=>n%10===9?cross(n/10|0):(async()=>{scene(n/10|0,n%10,n);await say(`${word(n)}! And one more!`);addAnimal(n%10);setNum(n+1);await say(word(n+1))})()});
-
-/* teaching pieces */
-const cross=async(t,s=scene(t,9,t*10+9))=>{
-  await say(`Look! ${word(t*10+9)}!`);await say("Uh oh! Who's that? One more animal!");const a=addAnimal(9);await wait(500);
-  await say('Wow! Now we have ten! Hop on the bus! Hop, hop, hop!');const b=addBus(0);await wait(calm?100:1000);
-  await board([...s.an,a],b);setNum(t*10+10);await say(`${word(t*10+9)}! ${word(t*10+10)}! Yay!`);await wait(400)};
-const herd=n=>{yard.innerHTML=`<div class="num">${digits(n)}</div><div class="herd">${range(0,Math.ceil(n/2)-1).map(i=>`<div class="pair">${animal(i*2)}${i*2+1<n?animal(i*2+1):''}</div>`).join('')}</div>`;picks.innerHTML='';return[...yard.querySelectorAll('.pair')]};
-const link=p=>{const two=p.children.length>1;p.classList.add(two?'join':'solo');bump(p);two?ding():beep(300,0,.2);return two};
-const buddies=async n=>{const ps=herd(n);await say(`${word(n)} ${n>1?'animals':'animal'}. Can everybody find a buddy?`);for(const p of ps){link(p);await wait(650)}
-  await say(n%2?`Uh oh! One is left over! ${word(n)} is odd!`:`Yay! Everybody has a buddy! ${word(n)} is even!`);await wait(500)};
-const OE=[{v:'even',html:`<span class="row">${still(0)}${still(1)}</span><span class="cap">Even</span>`},{v:'odd',html:`<span class="row">${still(0)}${still(1)}${still(4)}</span><span class="cap">Odd</span>`}];
-const qOdd=n=>({text:`${word(n)} animals! Does everybody have a buddy? Is it even? Or is it odd?`,view:()=>herd(n),opts:OE,right:n%2?'odd':'even',name:n%2?'odd':'even',teach:()=>buddies(n)});
-const twins=(a,b)=>[a,b].map(n=>({v:n,name:word(n),html:digits(n)}));
 const TWIN=[[13,30],[14,40],[15,50]];
 
-const numbers=d=>({id:'n'+d,name:`${d}1 to ${d+1}0`,spoken:`Hi, friend! Let's count all the way to ${word(d*10+10)}!`,art:`<span>${digits(d*10+1)}</span><span>–</span><span>${digits(d*10+10)}</span>`,lights:range(d*10+1,d*10+10),needs:d>2?'n'+(d-1):'',
-  watch:async()=>{const s=scene(d,0,d*10);await count(s);await say(`Wow! ${word(d)} full buses! That's ${word(d*10)}! Ooh, who's coming?`);
-    for(let i=1;i<4;i++){addAnimal(i-1);setNum(d*10+i);await say(`${word(d*10+i)}.`);await wait(250)}await echo(d*10+3)},
-  together:async()=>{const s=scene(d,9,d*10);s.an.forEach(a=>a.classList.add('dim'));prompt_('Your turn! Tap the animals! Count with me!');
-    await tapEach(s.an,(a,n)=>{a.classList.remove('dim');a.classList.add('counted');pop(n);setNum(d*10+n);return say(word(d*10+n))});await cross(d,s)},
-  asks:()=>{const m=mix(range(1,9));return[qSee(d*10+m[0]),qHear(d*10+m[1]),qNext(d*10+one([3,4,5,6])),qHear(d*10+m[2])]}});
-
-const L=[
- {id:'warm',name:'1 to 20',spoken:"Hi, friend! I'm so happy to see you! Let's count to twenty!",art:`<span>${digits(1)}</span><span>–</span><span>${digits(20)}</span>`,lights:range(1,20),
-  watch:async()=>{const s=scene(0,20,null,'two');await say('Wow! So many animals! Watch me count!');for(let i=0;i<3;i++){bump(s.an[i]);s.an[i].classList.add('counted');setNum(i+1);pop(i);await say(word(i+1))}},
-  together:async()=>{const s=scene(0,20,null,'two');prompt_('Now you do it! Tap the animals! Count with me!');await tapEach(s.an,(a,n)=>{a.classList.add('counted');bump(a);setNum(n);pop(n%10);return say(word(n))});await say('Twenty! Wow! You counted to twenty! Yay!')},
-  asks:()=>mix([12,13,14,16,17]).slice(0,3).map(n=>qNext(n,20))},
- {id:'ten',name:'Fill the bus',spoken:"Hi, friend! Beep beep! Let's fill the bus!",art:busTag(10,'','span'),lights:[10],
-  watch:async()=>{const s=scene(0,10);const b=addBus(0);await wait(calm?100:1000);await say("Beep beep! It's a bus! Let's hop on!");for(let i=0;i<10;i++){hop(s.an[i],b,i);setNum(i+1);await say(word(i+1));await wait(150)}await say('Wow! The bus is full! One full bus is ten!');await echo(10)},
-  together:async()=>{const s=scene(0,10);const b=addBus(0);prompt_('Now you do it! Tap the animals! Help them hop on!');await tapEach(s.an,async(a,n)=>{setNum(n);const p=say(word(n));await hop(a,b,n-1);return p});await wait(500);await say("Yay! The bus is full! That's ten!")},
-  asks:()=>[[10,4],[7,10],[10,9,5]].map(x=>({text:'Hmm! Which bus is full? Can you find ten?',view:()=>{yard.innerHTML=''},opts:mix(x).map(v=>({v,name:`Bus with ${v} animals`,html:busTag(v,'','span')})),right:10,
-    teach:async()=>{yard.innerHTML=`<div class="num"></div><div class="scene"><div class="buses">${busTag(0)}</div></div>`;sizeBuses();setNum(null);const b=yard.querySelector('.bus');for(let i=0;i<10;i++){b.querySelectorAll('.seat')[i].classList.add('in');setNum(i+1);pop(i);await say(word(i+1))}b.classList.add('full');ding();await say("Every seat is full! That's ten!")}}))},
- {id:'tens',name:'Count in tens',spoken:"Hi, friend! Let's count by tens! Beep beep!",art:[1,2,3].map(n=>`<span style="font-size:30px"><b class="t">${n}0</b></span>`).join(' '),lights:[10,20,30,40,50],
-  watch:async()=>{scene(0,0);await say('Here come the buses! Every bus has ten animals!');for(let i=1;i<6;i++){addBus(10);setNum(i*10);await wait(calm?100:700);await say(word(i*10))}await say("Wow! Fifty animals! That's so many!")},
-  together:async()=>{const s=scene(5,0);s.buses.forEach(b=>b.classList.add('dim'));prompt_('Now you do it! Tap the buses! Count with me!');await tapEach(s.buses,(b,n)=>{b.classList.remove('dim');bump(b);setNum(n*10);pop(n);return say(word(n*10))});await say('Yay! You counted to fifty!')},
-  asks:()=>mix([2,3,4,5]).map(t=>({text:'Wow, look at the buses! How many animals?',view:()=>scene(t,0),opts:mix([t*10,...mix([10,20,30,40,50].filter(x=>x!==t*10)).slice(0,2)]).map(v=>({v,html:`<b class="t">${v}</b>`,name:word(v)})),right:t*10,teach:teachN(t*10)}))},
- numbers(2),
- {id:'cross',name:'One more!',spoken:"Hi, friend! What comes after twenty-nine? Let's find out!",art:`<span style="font-size:32px">${digits(29)}</span><i><svg viewBox="0 0 24 24"><path d="M2 9h11V3l9 9-9 9v-6H2z" fill="#2b1b45"/></svg></i><span style="font-size:32px">${digits(30)}</span>`,lights:[20,30,40,50],
-  watch:async()=>{await cross(2);await echo(30)},
-  together:async()=>{const s=scene(3,9,39);await say('Look! Thirty-nine! Uh oh! Someone else wants to come!');const a=addAnimal(9);await wait(400);a.classList.remove('pop');prompt_('Can you tap the new animal?');await tapEach([a],()=>{bump(a);return say('Yay! Now we have ten!')});
-    const b=addBus(0);await wait(calm?100:950);b.classList.remove('roll');prompt_('Beep beep! An empty bus! Can you tap the bus?');await tapEach([b],()=>board([...s.an,a],b));setNum(40);await say('Thirty-nine! Forty! Yay! You did it!');await wait(300)},
-  asks:()=>[19,...mix([29,39,49])].map(n=>qNext(n))},
- numbers(3),numbers(4),
- {id:'odd',name:'Odd and even',spoken:"Hi, friend! Let's find a buddy!",art:still(1)+still(2)+`<span style="width:12px"></span>`+still(4),
-  watch:async()=>{await buddies(4);await buddies(5);await say('Even! Everybody has a buddy! Odd! One is left over! Good watching!')},
-  together:async()=>{for(const n of[6,7]){const ps=herd(n),two=ps.filter(p=>p.children.length>1);prompt_(`${word(n)} animals! Can you tap them to make buddies?`);
-      await new Promise(f=>{let left=two.length;const h=()=>ps.forEach(p=>p.classList.toggle('hint',p===two.find(q=>!q.classList.contains('join'))));two.forEach(p=>{p.style.position='relative';p.onclick=()=>{if(p.classList.contains('join'))return;link(p);h();if(!--left){ask='';f()}}});h()});
-      await wait(600);if(n%2){link(ps.at(-1));await say(`Uh oh! One is left over! ${word(n)} is odd!`)}else await say(`Yay! Everybody has a buddy! ${word(n)} is even!`);await wait(500)}},
-  asks:()=>mix([one([2,4]),one([3,5]),one([8,10]),one([7,9])]).map(qOdd)},
- {id:'twins',name:'13 or 30?',spoken:'Hi, friend! Put on your listening ears! Listen!',art:`<span>${digits(13)}</span><span style="width:12px"></span><span>${digits(30)}</span>`,
-  watch:async()=>{scene(1,3,13);await say('Thirteen! One bus, and three more!');await wait(600);scene(3,0,30);await say('Thirty! Wow! Three full buses!');await wait(500);await say('Thirteen! Thirty! They sound almost the same! Silly numbers!')},
-  together:async()=>{for(const[a,b]of TWIN){yard.innerHTML='';picks.innerHTML=[a,b].map(n=>`<button class="pick" aria-label="${word(n)}">${digits(n)}</button>`).join('');const e=[...picks.children];prompt_('Can you tap the numbers? Listen!');await tapEach(e,x=>{const n=x===e[0]?a:b,k=[...picks.children];scene(n/10|0,n%10);picks.replaceChildren(...k);bump(x);return say(word(n))});await wait(700)}},
-  asks:()=>mix([...TWIN,one(TWIN)]).map((p,i)=>{const n=p[i%2];return{...qHear(n),opts:mix(twins(...p))}})}
-];
-/* opposites */
 const at=(k,x,y,w,c='')=>`<use href="#a-${k}" x="${x}" y="${y}" width="${w}" height="${w*1.52}" class="${c}"/>`;
 const box=(c,k='')=>`<rect class="${k}" width="320" height="220" fill="${c}"/>`;
 const sun=(x,y,q=1)=>`<g class="spin"><circle cx="${x}" cy="${y}" r="${56*q}" fill="#ffd02e" opacity="0"/>${range(0,9).map(i=>`<rect x="${x-5*q}" y="${y-56*q}" width="${10*q}" height="${20*q}" rx="${5*q}" fill="#ffb400" transform="rotate(${i*36} ${x} ${y})" style="transform-box:view-box"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="${31*q}" fill="#ffd02e"/>`;
@@ -547,16 +467,16 @@ const cap1=t=>t[0].toUpperCase()+t.slice(1);
 const say1=(p,st)=>cap1(O[p][st]);
 const pairs=Object.keys(O);
 /* two or three pictures on one screen: "Which one is hot?" then, if asked for, "Which one is cold?" */
-const choose=async(cards,words)=>{
-  picks.innerHTML='';yard.innerHTML=`<div class="duo ${cards.length>2?'trio':''}">${mix(cards).map(c=>`<button data-w="${c.w}" aria-label="${c.w}">${c.html}<span class="word">${cap1(c.w)}</span></button>`).join('')}</div>`;
+const choose=async(cards,words,{ask:q=w=>`Which one is ${w}?`,yay=w=>`${w}!`,show='',teach,done}={})=>{
+  picks.innerHTML='';yard.innerHTML=`<div class="duo ${cards.length>2?'trio':''} ${show?'show':''}">${mix(cards).map(c=>`<button data-w="${c.w}" aria-label="${c.w}">${c.html}<span class="word">${c.label||cap1(c.w)}</span></button>`).join('')}</div>`;
   const all=[...yard.querySelectorAll('.duo button')];
   for(const w of words){
-    const good=all.find(b=>b.dataset.w===w);all.forEach(e=>e.classList.remove('found','cheer','wob'));prompt_(`Which one is ${w}?`);
+    const good=all.find(b=>b.dataset.w===w);all.forEach(e=>e.classList.remove('found','cheer','wob'));prompt_(q(w));
     for(;;){
       const b=await new Promise(f=>all.forEach(e=>e.onclick=()=>f(e)));all.forEach(e=>e.onclick=null);ask='';
       if(b===good)break;
-      bump(b,'wob');await say('Ooh, good try!');good.classList.add('hint');prompt_(`Which one is ${w}?`)}
-    good.classList.remove('hint');good.classList.add('found');bump(good,'cheer');ding();await say(`${one(PRAISE)} ${w}!`);await wait(300)}
+      slips++;bump(b,'wob');await say('Ooh, good try!');await teach?.(good,w,all);good.classList.add('hint');prompt_(q(w))}
+    good.classList.remove('hint');good.classList.add('found');bump(good,'cheer');done?.(w);ding();await say(`${one(PRAISE)} ${yay(w)}`);await wait(300)}
   all.forEach(e=>words.length>1&&e.classList.add('found'))};
 const duo=(p,sts)=>choose(['a','b'].map(st=>({w:O[p][st],html:oppArt(p,st)})),sts.map(st=>O[p][st]));
 
@@ -597,11 +517,113 @@ const emoArt=(f,k)=>{const e=E[f],[c,ear,x]=A[k];return`<span class="opp a"><svg
 /* the one asked for, plus two others that do not look like it or like each other; a different animal for each */
 const trio=f=>{const got=[f];for(const g of mix(feelings))if(got.length<3&&!got.includes(g)&&got.every(h=>!E[h].no.split(' ').includes(g)&&!E[g].no.split(' ').includes(h)))got.push(g);const an=mix(FACES);return choose(got.map((g,i)=>({w:g,html:emoArt(g,an[i])})),[f])};
 
+/* numbers: five quick games, six turns each. Every game keeps its own level (0: to 20, 1: to 50, 2: to 100). */
+const MB='<g><rect width="54" height="29" rx="6" fill="#e23b2e"/><rect x="5" y="4" width="44" height="14" rx="3" fill="#bdeef5"/><text x="27" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#2b1b45">10</text><circle cx="14" cy="30" r="5.500" fill="#2b1b45"/><circle cx="41" cy="30" r="5.500" fill="#2b1b45"/></g>';
+/* n as a picture: up to ten big animals, or buses of ten and the animals left over */
+const crowd=(n,k,bg)=>{const t=n>10?n/10|0:0,o=n-t*10,w=n>10?42:60,row=(i,m,c)=>160+((i%5)-(Math.min(5,m-(i/5|0)*5)-1)/2)*c;
+  return`<span class="opp a"><svg viewBox="0 0 320 220" aria-hidden="true">${box(bg)}${range(0,t-1).map(i=>`<g class="q" transform="translate(${row(i,t,61)-27} ${(o?12:52)+(i/5|0)*44+(t<6&&o?16:0)})">${MB}</g>`).join('')}${range(0,o-1).map(i=>`<g class="q">${hd(k,row(i,o,n>10?50:61)-w/2,(n>10?116:o>5?44:82)+(i/5|0)*(n>10?46:76),w)}</g>`).join('')}</svg></span>`};
+const PALE=['#ffe9a3','#c9f0d4','#ffd3df','#cfe6ff','#e6d8ff','#ffdcb8'];
+const numArt=(n,k,bg)=>`<span class="opp a"><svg viewBox="0 0 320 220" aria-hidden="true">${box(bg)}<g class="bob">${hd(k,116,3,88)}</g><rect x="42" y="85" width="236" height="125" rx="26" fill="#fffdf6"/><text x="160" y="196" text-anchor="middle" font-size="${n>99?118:138}" font-weight="800">${n>99?'<tspan fill="#e23b2e">100</tspan>':(n>9?`<tspan fill="#e23b2e">${n/10|0}</tspan>`:'')+`<tspan fill="#1f4fd1">${n%10}</tspan>`}</text></svg></span>`;
+const met=n=>{S.met[n]=1;save()};
+const plusOne=(n,top)=>mix([n-1,n+1,n-10,n+10,(n%10)*10+(n/10|0)]).filter(x=>x!==n&&x>0&&x<=top);
+
+const fill=async n=>{
+  const full=(n-1)/10|0,k=n-full*10,an=mix(range(0,9)).slice(0,Math.min(10,k+2));picks.innerHTML='';
+  yard.innerHTML=`<div class="depot"><div class="lane"><div class="num">${digits(n)}</div>${full?`<div class="fleet">${range(1,full).map(()=>busTag(10,'','span')).join('')}</div>`:''}${busTag(0,'main roll','span')}</div><div class="crowd">${an.map(i=>animal(i,'pop')).join('')}</div></div>`;
+  const bus=yard.querySelector('.main'),sign=bus.querySelector('.sign text'),els=[...yard.querySelectorAll('.crowd .an')];sign.textContent=full*10;beep(180,0,.35,'triangle');
+  prompt_(`${word(n)} animals, please!`);const t0=Date.now();
+  await new Promise(f=>{let c=0;els.forEach((a,j)=>a.onclick=()=>{
+    if(c>=k||Date.now()-t0<(calm?0:650))return;a.onclick=null; /* the bus has to stop first */const i=c++,m=full*10+c;bus.querySelectorAll('.seat use')[i].setAttribute('href','#h-'+K[an[j]]);sign.textContent=m;
+    const p=Promise.all([hop(a,bus,i),say(word(m))]);if(c===k){ask='';f(p)}else ask=`${word(n)} animals, please!`})});
+  await wait(calm?100:250);met(n);tada();bump(yard.querySelector('.num'));beep(330,.7,.2,'square');beep(330,.95,.3,'square');
+  const lane=yard.querySelector('.lane');lane.classList.add('happy');await say(`${one(PRAISE)} ${word(n)}!`);
+  if(!calm)lane.querySelectorAll('.fleet,.main').forEach(b=>b.animate([{transform:'none'},{transform:'translateX(-16px)',offset:.2},{transform:'translateX(110vw)'}],{duration:1000,easing:'ease-in',fill:'forwards'}));
+  beep(180,0,.5,'triangle');await wait(calm?200:900)};
+
+const find=async(two,asks=2)=>{const an=mix(FACES),bg=mix(PALE);
+  await choose(two.map((n,i)=>({w:word(n),html:numArt(n,an[i],bg[i])})),mix(two).slice(0,asks).map(word),{done:w=>met(two.find(n=>word(n)===w)),teach:async(b,w)=>{const was=b.querySelector('.opp').outerHTML;await tally(b,two.find(n=>word(n)===w));await wait(400);b.querySelector('.opp').outerHTML=was}})};
+/* turn a card into a picture of its number and count it */
+const tally=async(b,n)=>{
+  if(n)b.querySelector('.opp').outerHTML=crowd(n,one(FACES),one(PALE));
+  const q=[...b.querySelectorAll('.q')],t=q.filter(x=>x.querySelector('text')).length;let c=0;q.forEach(x=>x.classList.add('off'));
+  for(let i=0;i<q.length;i++){
+    if(!i&&t>3){q.slice(0,t).forEach(x=>x.classList.remove('off'));i=t-1;c=t*10}else{q[i].classList.remove('off');c+=i<t?10:1}
+    pop(i);await say(word(c))}};
+
+const CARS=['#e23b2e','#7b3fc4','#12908e','#1f7fc4'];
+const wheels=(...x)=>x.map(v=>`<circle cx="${v}" cy="142" r="15" fill="#2b1b45"/><circle cx="${v}" cy="142" r="6" fill="#d9d2e8"/>`).join('');
+const engine=`<svg viewBox="0 0 150 160" aria-hidden="true"><circle class="puff" cx="38" cy="16" r="12" fill="#fff" opacity=".9"/><path d="M26 34h24l-5 40H31z" fill="#2b1b45"/><rect x="12" y="66" width="92" height="66" rx="20" fill="#1f4fd1"/><rect x="82" y="26" width="58" height="106" rx="12" fill="#163a9c"/><rect x="92" y="38" width="40" height="42" rx="8" fill="#bdeef5"/>${hd('bear',91,40,42)}<circle cx="18" cy="92" r="9" fill="#ffd02e"/><path d="M2 142l16-18v18z" fill="#e23b2e"/><path d="M138 120h14v9h-14z" fill="#2b1b45"/>${wheels(40,80,118)}</svg>`;
+const wagon=(n,i,k)=>`<span class="wagon ${n?'':'gap'}"><svg viewBox="0 0 130 160" aria-hidden="true">${hd(k,35,0,60)}<rect x="6" y="54" width="118" height="78" rx="16" fill="${CARS[i%4]}"/><path d="M122 120h10v9h-10zM-2 120h10v9H-2z" fill="#2b1b45"/><rect x="16" y="62" width="98" height="62" rx="12" fill="#fffdf6" ${n?'':'stroke="#ffd02e" stroke-width="6" stroke-dasharray="12 9"'}/>${wheels(36,94)}</svg><b class="no">${n?digits(n):'?'}</b></span>`;
+const train=async({seq,right,opts})=>{
+  if(innerWidth<600&&innerHeight>innerWidth)seq=seq.slice(-2);const an=mix(K);
+  yard.innerHTML=`<div class="rail"><div class="train"><span class="engine">${engine}</span>${[...seq,0].map((n,i)=>wagon(n,i,an[i])).join('')}</div></div>`;
+  picks.innerHTML=opts.map(n=>`<button class="pick" data-v="${n}" aria-label="${word(n)}"><span>${digits(n)}</span></button>`).join('');
+  const t=yard.querySelector('.train'),w=[...t.querySelectorAll('.wagon')],q=`${seq.map(n=>word(n)+'!').join(' ')} What comes next?`,bs=[...picks.children],good=bs.find(b=>+b.dataset.v===right);
+  if(!calm)t.animate([{transform:'translateX(100vw)'},{transform:'none'}],{duration:900,easing:'ease-out'});beep(700,0,.3,'triangle');beep(700,.35,.4,'triangle');
+  const glow=setInterval(()=>{if(!t.isConnected)return clearInterval(glow);const on=!ask||tape.paused?-1:seq.findIndex(n=>tape.src===clip(word(n)));w.forEach((e,i)=>e.classList.toggle('now',i===on||(i===seq.length&&!!ask&&tape.src===clip('What comes next'))))},60);
+  prompt_(q);
+  for(;;){
+    const b=await new Promise(f=>bs.forEach(e=>e.onclick=()=>f(e)));bs.forEach(e=>e.onclick=null);ask='';
+    if(b===good)break;
+    slips++;b.classList.add('no');await say('Ooh, good try!');good.classList.add('hint');prompt_(q)}
+  clearInterval(glow);w.forEach(e=>e.classList.remove('now'));good.classList.remove('hint');good.classList.add('yes');const g=w.at(-1);g.classList.remove('gap');g.lastChild.innerHTML=digits(right);bump(g);met(right);ding();
+  await say(`${one(PRAISE)} ${word(right)}!`);say('Choo choo!');
+  if(!calm)t.animate([{transform:'none'},{transform:'translateX(-120vw)'}],{duration:1200,easing:'ease-in',fill:'forwards'});await wait(1100)};
+
+const more=async(two,asks=2)=>{const an=mix(FACES),bg=mix(PALE),hi=Math.max(...two);
+  await choose(two.map((n,i)=>({w:n===hi?'more':'less',label:digits(n),html:crowd(n,an[i],bg[i])})),mix(['more','less']).slice(0,asks),{show:hi>10,ask:w=>`Which one has ${w}?`,yay:w=>`That one has ${w}!`,
+    teach:async(b,w,all)=>{for(const x of all){bump(x,'cheer');if(hi>10)await say(word(two.find(n=>digits(n)===x.querySelector('.word').innerHTML)));else await tally(x);await wait(250)}}})};
+
+const HEART='<svg class="love" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 35C-8 14 6-6 20 8 34-6 48 14 20 35z" fill="#e23b2e"/></svg>';
+const buddy=async n=>{
+  const an=mix(range(0,9)),odd=n%2;picks.innerHTML='';
+  yard.innerHTML=`<div class="num">${digits(n)}</div><div class="herd ${n>10?'lots':''}">${range(0,Math.ceil(n/2)-1).map(i=>`<div class="pair">${animal(an[i*2%10],'pop')}${i*2+1<n?animal(an[(i*2+1)%10],'pop')+HEART:''}</div>`).join('')}</div>`;
+  const ps=[...yard.querySelectorAll('.pair')],left=ps.filter(p=>p.querySelector('.love'));
+  prompt_(`${word(n)} animals! Can everybody find a buddy?`);
+  await new Promise(f=>{const h=()=>left[0]?.classList.add('hint');h();ps.forEach(p=>p.onclick=()=>{
+    const i=left.indexOf(p);if(i<0)return bump(p,'wob');left.splice(i,1);p.classList.remove('hint');p.classList.add('join');bump(p);ding();h();if(!left.length){ask='';f()}})});
+  await wait(500);if(odd)ps.at(-1).classList.add('solo');
+  picks.innerHTML=[['Even',2],['Odd',1]].map(([t,k])=>`<button class="pick oe" data-v="${k%2}" aria-label="${t}"><span class="row">${range(0,k-1).map(still).join('')}</span><span class="cap">${t}</span></button>`).join('');
+  const bs=[...picks.children],good=bs.find(b=>+b.dataset.v===odd),why=odd?'Uh oh! One is left over!':'Everybody has a buddy!';
+  prompt_('Is it even? Or is it odd?');
+  for(;;){
+    const b=await new Promise(f=>bs.forEach(e=>e.onclick=()=>f(e)));bs.forEach(e=>e.onclick=null);ask='';
+    if(b===good)break;
+    slips++;b.classList.add('no');ps.forEach(p=>bump(p));await say(`Ooh, good try! ${why}`);good.classList.add('hint');prompt_(odd?"It's odd! Can you tap it?":"It's even! Can you tap it?")}
+  good.classList.remove('hint');good.classList.add('yes');met(n);ding();await say(`${one(PRAISE)} ${word(n)} is ${odd?'odd':'even'}!`);await wait(300)};
+
+const LEVELS=[20,50,100], rnd=(a,b)=>a+(Math.random()*(b-a+1)|0);
+const six=f=>{const s=new Set();for(let i=0;s.size<6&&i<200;i++)s.add(f(s.size));return[...s]};
+const swaps=(lo,hi)=>range(lo,hi).map(n=>[n,(n%10)*10+(n/10|0)]).filter(([a,b])=>b>a&&a>9&&b<=hi);
+const near2=top=>{const n=rnd(top>20?21:2,top);return[n,plusOne(n,top)[0]]};
+const queue=(top,i)=>{ /* the train: now and then it goes up in tens */
+  const st=top>20&&i%3===1?10:1,a=st>1?rnd(1,top>50?7:2)*10:i%3===2&&top>20?rnd(2,top/10-1)*10-rnd(1,2):rnd(top>50?41:top>20?18:1,top-3),seq=[a,a+st,a+2*st],right=a+3*st;
+  return{seq,right,opts:mix([right,...(st>1?mix(range(1,top/10).map(x=>x*10)).filter(x=>x!==right&&x!==seq[2]):[...new Set(plusOne(right,top))].filter(x=>!seq.includes(x)).concat(right-4>0?right-4:right+2)).slice(0,2)])}};
+const GAMES={
+ bus:{name:'Fill the bus',turns:v=>six(i=>v?v>1?rnd(21,49):i<2?rnd(6,10):rnd(11,29):i<3?rnd(3,8):rnd(9,15)),play:fill,
+  art:()=>`${box('#8fdcf2')}${cloud(28,62)}${hill()}${floor('#4a3d68',182)}<g class="bus full" transform="translate(38 32) scale(.8)">${busIn(10)}</g>`},
+ find:{name:'Find the number',per:2,turns:v=>v?[one(v>1?[[16,60],[17,70],[18,80],[19,90]]:TWIN),one(swaps(12,LEVELS[v])),near2(LEVELS[v])]:[near2(9),near2(20),one([[6,9],[12,20],[2,12],[13,3],[11,17]])],play:find,
+  art:()=>`${box('#ffd3df')}${hd('rabbit',42,8,84)}${hd('lion',194,8,84)}<rect x="14" y="84" width="140" height="118" rx="24" fill="#fffdf6"/><rect x="166" y="84" width="140" height="118" rx="24" fill="#fffdf6"/><g font-size="98" font-weight="800" text-anchor="middle" fill="#1f4fd1"><text x="84" y="177"><tspan fill="#e23b2e">1</tspan>3</text><text x="236" y="177"><tspan fill="#e23b2e">3</tspan>0</text></g>`},
+ train:{name:'Number train',turns:v=>range(0,5).map(i=>queue(LEVELS[v],i)),play:train,
+  art:()=>`${box('#c9f0d4')}${hill('#8fd07a',150)}<path d="M0 187h320" stroke="#4a3d68" stroke-width="9"/>${[[engine,2,.88],...[8,9].map((n,i)=>[wagon(n,i,['cat','frog'][i]).match(/<svg.*<\/svg>/s)[0],128+i*96,.76,n])].map(([s,x,z,n])=>`<g transform="translate(${x} ${184-z*157}) scale(${z})">${s.replace(/^<svg[^>]*>|<\/svg>$/g,'')}${n?`<text x="65" y="113" text-anchor="middle" font-size="58" font-weight="800" fill="#1f4fd1">${n}</text>`:''}</g>`).join('')}`},
+ more:{name:'Which has more?',per:2,turns:v=>range(0,2).map(i=>{const top=[10,30,99][v];if(v>1&&i===1)return one(swaps(12,99));for(;;){const a=rnd(1,top),b=rnd(1,top);if(Math.abs(a-b)>=(v?i?3:8:i?2:4)&&(!v||Math.min(a,b)>10))return[a,b]}}),play:more,
+  art:()=>`${box('#ffe9a3')}<path d="M160 0h160v220H160z" fill="#cfe6ff"/>${range(0,5).map(i=>hd('pig',12+(i%2)*70,8+(i/2|0)*70,64)).join('')}${[0,1].map(i=>hd('panda',206,40+i*76,68)).join('')}`},
+ buddy:{name:'Find a buddy',turns:v=>six(()=>rnd(2,[7,10,14][v])),play:buddy,
+  art:()=>`${box('#e6d8ff')}${hill()}${at('cat',30,54,88)}${at('rabbit',94,54,88)}<path d="M106 48C68 18 88-6 106 14 124-6 144 18 106 48z" fill="#e23b2e"/>${at('fox',214,54,88)}`}};
+const nCard=g=>`<span class="opp a"><svg viewBox="0 0 320 220" aria-hidden="true">${GAMES[g].art()}</svg></span>`;
+const level=g=>S.top===''?S.lv[g]||0:+S.top;
+L.push(...Object.entries(GAMES).map(([g,x])=>({id:'n-'+g,group:'n',name:x.name,art:nCard(g),play:async()=>{
+  const v=level(g),t=x.turns(v),per=x.per||1;slips=0;
+  for(let i=0;i<t.length;i++){dots(i*per,t.length*per);await x.play(t[i])}
+  if(S.top==='')S.lv[g]=Math.max(0,Math.min(2,v+(slips<2?1:slips>3?-1:0)))}})));
+const NMIX={id:'n-mix',group:'mix',cat:'n',name:'Mix them up',play:async()=>{const m=[...mix(Object.keys(GAMES)),'train'];for(let i=0;i<6;i++){dots(i,6);const x=GAMES[m[i]];await x.play(one(x.turns(level(m[i]))),1)}}};
+L.push(NMIX);
+
 L.push(...pairs.map(p=>({id:'o-'+p,group:'o',name:`${say1(p,'a')} and ${O[p].b}`,art:oppArt(p,'a')+oppArt(p,'b'),play:()=>duo(p,mix(['a','b']))})));
 /* one question each on six pairs he has finished, or on any pairs until he has finished three */
-const MIX={id:'o-mix',group:'mix',cat:'o',name:'Mix them up',play:async()=>{const d=pairs.filter(p=>S.done['o-'+p]),six=mix(d.length>2?d:pairs).slice(0,6);for(let i=0;i<six.length;i++){steps(2,[i,six.length]);await duo(six[i],[one(['a','b'])])}}};
+const MIX={id:'o-mix',group:'mix',cat:'o',name:'Mix them up',play:async()=>{const d=pairs.filter(p=>S.done['o-'+p]),six=mix(d.length>2?d:pairs).slice(0,6);for(let i=0;i<six.length;i++){dots(i,six.length);await duo(six[i],[one(['a','b'])])}}};
 L.push(MIX,...feelings.map((f,i)=>({id:'e-'+f,group:'e',name:cap1(f),art:emoArt(f,FACES[i%FACES.length]),play:async()=>{await trio(f);await trio(f)}})));
-const EMIX={id:'e-mix',group:'mix',cat:'e',name:'Mix them up',play:async()=>{const six=mix(feelings).slice(0,6);for(let i=0;i<6;i++){steps(2,[i,6]);await trio(six[i])}}};
+const EMIX={id:'e-mix',group:'mix',cat:'e',name:'Mix them up',play:async()=>{const six=mix(feelings).slice(0,6);for(let i=0;i<6;i++){dots(i,6);await trio(six[i])}}};
 L.push(EMIX);
 /* sorting: one picture, three categories to choose from. Pictures are drawn in a 100 x 100 space. */
 const whl=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b1b45"/><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#d8d3e6"/>`;
@@ -689,66 +711,54 @@ const BIN={vehicles:'#e23b2e',plants:'#3f9a3c',buildings:'#7b3fc4',animals:'#d97
 const TRIOS=['vehicles plants buildings','animals food vehicles','clothes toys food','animals plants clothes','furniture food buildings','toys furniture vehicles','clothes buildings animals','furniture plants toys'].map(t=>t.split(' '));
 L.push(...TRIOS.map((t,i)=>({id:'s-'+i,group:'s',name:cap1(t.join(', ')),art:`<span class="three">${t.map(c=>thing(c,Object.keys(THINGS[c])[i%6])).join('')}</span>`,play:async()=>{
   const six=mix(t.flatMap(c=>mix(Object.keys(THINGS[c])).slice(0,2).map(w=>[c,w])));
-  for(let k=0;k<6;k++){steps(2,[k,6]);await sort(...six[k],t)}}})));
-const SMIX={id:'s-mix',group:'mix',cat:'s',name:'Mix them up',play:async()=>{const eight=mix(Object.keys(THINGS));for(let k=0;k<8;k++){steps(2,[k,8]);const c=eight[k];await sort(c,one(Object.keys(THINGS[c])),one(TRIOS.filter(t=>t.includes(c))))}}};
+  for(let k=0;k<6;k++){dots(k,6);await sort(...six[k],t)}}})));
+const SMIX={id:'s-mix',group:'mix',cat:'s',name:'Mix them up',play:async()=>{const eight=mix(Object.keys(THINGS));for(let k=0;k<8;k++){dots(k,8);const c=eight[k];await sort(c,one(Object.keys(THINGS[c])),one(TRIOS.filter(t=>t.includes(c))))}}};
 L.push(SMIX);
-const CATS={o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX}};
+const CATS={n:{title:'Numbers',colour:'#1f5fc4',mix:NMIX},o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX}};
 for(const[k,v]of Object.entries({opp1:['hot','big','up'],opp2:['fast','day','full'],opp3:['happy','open','wet']}))if(S.done[k]){v.forEach(p=>S.done['o-'+p]=1);delete S.done[k]}
-const by=id=>L.find(l=>l.id===id), locked=l=>l.needs&&!S.open&&!S.done[l.needs]&&!S.done[l.id];
-const lit=()=>new Set(L.filter(l=>S.done[l.id]).flatMap(l=>l.lights||[]));
+/* numbers finished in the first version of the lessons stay lit on the chart */
+for(const[k,a,b]of[['warm',1,20],['tens',1,10],['n2',21,30],['cross',1,1],['n3',31,40],['n4',41,50],['ten',1,1],['odd',1,1],['twins',1,1]])if(S.done[k]){range(a,b).forEach(n=>S.met[n]=1);delete S.done[k]}
+const by=id=>L.find(l=>l.id===id);
 
 /* screens */
-const STEP=['<path d="M1 12q11-15 22 0-11 15-22 0z" fill="#2b1b45"/><circle cx="12" cy="12" r="4" fill="#fff"/>','<path d="M8 22c-3-4-6-7-5-8s3 0 4 2V4c0-3 4-3 4 0v6l7 1c3 1 3 3 2 7l-1 4z" fill="#2b1b45"/>','<path d="M12 1l3.3 7.2 7.7.9-5.700 5.300 1.500 7.700L12 18.300 5.200 22.100l1.500-7.700L1 9.100l7.700-.9z" fill="#2b1b45"/>'];
-let cur,ph;
+const STAR='<path d="M12 1l3.3 7.2 7.7.9-5.700 5.300 1.500 7.700L12 18.300 5.200 22.100l1.500-7.700L1 9.100l7.700-.9z" fill="#2b1b45"/>';
+let cur;
 const stop=()=>{run++;stop.held=false;tape.onended=null;tape.pause();ask='';talking=0;host.classList.remove('talk','yay');if(synth)synth.cancel()};
-const steps=(i,q)=>$('steps').innerHTML=i<0?'':i===2&&q?`<div class="dots">${range(1,q[1]).map(n=>`<i class="${n<=q[0]?'on':''}"></i>`).join('')}</div>`:STEP.map((s,k)=>`<i class="${k===i?'on':''}"><svg viewBox="0 0 24 24">${s}</svg></i>`).join('');
+const dots=(k,n)=>$('steps').innerHTML=n?`<div class="dots">${range(1,n).map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`:'';
 const enter=()=>{$('home').hidden=$('cat').hidden=true;$('play').hidden=false;scrollTo(0,0);yard.innerHTML=picks.innerHTML=''};
-const go=async(l,p=0)=>{
-  stop();cur=l;ph=p;enter();$('skip').hidden=p>2||!!l.play;steps(l.play?-1:p);
-  if(l.play){await l.play();return cheer(l)}
-  if(p===0){await say(l.spoken);await l.watch();await wait(500);go(l,1)}
-  else if(p===1){await l.together();await wait(600);go(l,2)}
-  else if(p===2){const qs=l.asks();await say('Your turn! You can do it!');for(let i=0;i<qs.length;i++){steps(2,[i,qs.length]);await question(qs[i])}steps(2,[qs.length,qs.length]);await wait(300);go(l,3)}
-  else party(l)};
+const go=async l=>{stop();cur=l;enter();dots();await l.play();cheer(l)};
 const chart=(on,show)=>{yard.innerHTML=`<div class="chart">${range(1,100).map(n=>`<button data-n="${n}" aria-label="${word(n)}" class="${on.has(n)?'lit':''}">${digits(n)}</button>`).join('')}</div>`;picks.innerHTML='';
   const c=[...yard.querySelectorAll('.chart button')];
   c.forEach((b,i)=>b.onclick=()=>{c.forEach((x,j)=>{x.classList.toggle('col',j%10===i%10);x.classList.toggle('now',j===i)});pop(i%10);say(word(i+1))});return c};
 const confetti=()=>{for(let i=0;i<40;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}%;background:${one(['#e23b2e','#ffd02e','#1f4fd1','#fff','#7b3fc4'])};animation-delay:${Math.random()*.8}s`;document.body.append(e);setTimeout(()=>e.remove(),3600)}};
-const nextIn=g=>L.find(l=>(l.group||'n')===g&&!S.done[l.id]&&!locked(l)), catOf=l=>l.cat||l.group||'n', nextOf=l=>l?nextIn(catOf(l)):nextIn('n')||nextIn('o')||nextIn('e')||nextIn('s');
-const after=l=>{const n=nextOf(l)||(l.play&&!l.cat?(g=>g[(g.indexOf(l)+1)%g.length])(L.filter(x=>x.group===l.group)):null);picks.innerHTML=`<div class="partybtns">${n?'<button class="big" id="pn">Next</button>':''}<button class="big" id="pa">Again</button><button class="big" id="ph">${l.group?CATS[catOf(l)].title:'Home'}</button></div>`;
+const nextIn=g=>L.find(l=>l.group===g&&!S.done[l.id]), catOf=l=>l.cat||l.group, nextOf=l=>l?nextIn(catOf(l)):Object.keys(CATS).map(nextIn).find(Boolean);
+const after=l=>{const n=nextOf(l)||(!l.cat?(g=>g[(g.indexOf(l)+1)%g.length])(L.filter(x=>x.group===l.group)):null);picks.innerHTML=`<div class="partybtns">${n?'<button class="big" id="pn">Next</button>':''}<button class="big" id="pa">Again</button><button class="big" id="ph">${CATS[catOf(l)].title}</button></div>`;
   if(n)$('pn').onclick=()=>go(n);$('pa').onclick=()=>go(l);$('ph').onclick=out;return n};
-const cheer=async l=>{const fresh=!S.done[l.id];steps(-1);S.done[l.id]=1;save();tada();confetti();after(l);await say(nextOf(l)||l.cat||!fresh?'Yay! You did it!':'Wow! You did every single one! Hooray for you!')};
-const party=async l=>{
-  steps(-1);const old=lit();S.done[l.id]=1;save();tada();confetti();
-  if(l.lights){const c=chart(old);await say("Yay! You did it! I'm so proud of you! Look at your numbers!");for(const n of l.lights){const b=c[n-1];c.forEach(x=>x.classList.remove('now'));b.classList.add('lit','now');pop(n%10);await say(word(n))}c.forEach(x=>x.classList.remove('now'))}
-  else{yard.innerHTML=`<div class="herd">${range(0,5).map(i=>animal(i,'pulse')).join('')}</div>`;yard.querySelectorAll('.an').forEach(a=>{a.style.width='90px'});await say("Yay! You did it! I'm so proud of you! The animals are so happy!")}
-  const n=after(l);
-  say(n?'That was so fun! Do you want to play again?':'Wow! You did every single one! Hooray for you!')};
-const tiles=(g,nx)=>'<ul>'+L.filter(l=>(l.group||'n')===g).map(l=>`<li><button class="stop ${locked(l)?'locked':''} ${l===nx?'next':''}" data-id="${l.id}"><span class="art">${l.art}</span><span>${l.name}</span>${S.done[l.id]?'<svg class="flag" viewBox="0 0 24 24" role="img" aria-label="Finished"><circle cx="12" cy="12" r="12" fill="#ffd02e"/><g transform="translate(3 3) scale(.75)">'+STEP[2]+'</g></svg>':''}</button></li>`).join('')+'</ul>';
-const wire=()=>document.querySelectorAll('.stop[data-id]').forEach(b=>b.onclick=()=>{const l=by(b.dataset.id);if(!locked(l))return go(l);const need=by(l.needs);bump(b,'pulse');say(`Ooh, almost! First, let's play ${need.name}!`);const t=document.querySelector(`[data-id="${locked(need)?by(need.needs).id:need.id}"]`);bump(t);t.scrollIntoView({block:'nearest'})});
+const cheer=async l=>{const fresh=!S.done[l.id];dots();S.done[l.id]=1;save();tada();confetti();after(l);await say(nextOf(l)||l.cat||!fresh?'Yay! You did it!':'Wow! You did every single one! Hooray for you!')};
+const tiles=(g,nx)=>'<ul>'+L.filter(l=>l.group===g).map(l=>`<li><button class="stop ${l===nx?'next':''}" data-id="${l.id}"><span class="art">${l.art}</span><span>${l.name}</span>${S.done[l.id]?'<svg class="flag" viewBox="0 0 24 24" role="img" aria-label="Finished"><circle cx="12" cy="12" r="12" fill="#ffd02e"/><g transform="translate(3 3) scale(.75)">'+STAR+'</g></svg>':''}</button></li>`).join('')+'</ul>';
+const wire=()=>document.querySelectorAll('.stop[data-id]').forEach(b=>b.onclick=()=>go(by(b.dataset.id)));
 let place='home';
 const out=()=>CATS[place]?category(place):home();
-const category=g=>{place=g;$('catName').textContent=CATS[g].title;$('cat').style.background=CATS[g].colour;stop();cur=null;$('play').hidden=$('home').hidden=true;$('cat').hidden=false;$('pairs').innerHTML=tiles(g,nextIn(g));wire()};
-const home=()=>{place='home';stop();$('play').hidden=$('cat').hidden=true;$('home').hidden=false;cur=null;const nx=nextOf();
-  $('stops').innerHTML='<h2>Numbers</h2>'+tiles('n',nx)+`<h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button>`;
-  for(const[id,g]of[['toOpp','o'],['toEmo','e'],['toCat','s']])$(id).onclick=()=>{category(g);scrollTo(0,0)};wire()};
+const category=g=>{place=g;$('catName').textContent=CATS[g].title;$('cat').style.background=CATS[g].colour;stop();cur=null;$('play').hidden=$('home').hidden=true;$('cat').hidden=false;$('pairs').className=g==='n'?'few':'';$('pairs').innerHTML=tiles(g,nextIn(g));wire()};
+const home=()=>{place='home';stop();$('play').hidden=$('cat').hidden=true;$('home').hidden=false;cur=null;
+  $('stops').innerHTML=`<h2>Numbers</h2><button class="wide" id="toNum" style="background:${CATS.n.colour}"><span class="fan">${Object.keys(GAMES).map(nCard).join('')}${numArt(20,'chick','#ffdcb8')}</span><span>5 games, like Fill the bus and Number train</span></button><h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button>`;
+  for(const[id,g]of[['toNum','n'],['toOpp','o'],['toEmo','e'],['toCat','s']])$(id).onclick=()=>{category(g);scrollTo(0,0)}};
 $('ride').innerHTML=busArt(10);$('ride').classList.add('bus','full');
-$('go').onclick=()=>{const l=nextOf()||L[0];place=l.group?catOf(l):'home';go(l)};
+$('go').onclick=()=>{const l=nextOf()||L[0];place=catOf(l);go(l)};
 $('back').onclick=out;$('catBack').onclick=()=>{home();scrollTo(0,0)};$('mixUp').onclick=()=>go(CATS[place].mix);
-$('again').onclick=()=>{if(ask)say(ask);else if(cur&&ph<2)go(cur,ph);else if(last&&!talking)say(last)};
-$('skip').onclick=()=>cur&&ph<3&&(ph<2?go(cur,ph+1):out());
-$('toChart').onclick=()=>{place='home';stop();cur=null;enter();steps(-1);$('skip').hidden=true;chart(lit());say('Wow! Look at all the numbers! Can you tap one?')};
+$('again').onclick=()=>{if(ask)say(ask);else if(last&&!talking)say(last)};
+$('toChart').onclick=()=>{place='home';stop();cur=null;enter();dots();chart(new Set(Object.keys(S.met).map(Number)));say('Wow! Look at all the numbers! Can you tap one?')};
 
 /* grown-ups */
 const fillVoices=()=>{const v=voices();$('voice').replaceChildren(new Option(clips?'Driver Bear (recorded)':'Best available',''),...v.map(x=>new Option(x.name,x.name)));$('voice').value=v.some(x=>x.name===S.voice)?S.voice:'';$('novoice').hidden=!!v.length};
 if(synth){synth.getVoices();synth.addEventListener?.('voiceschanged',()=>{silent=false;fillVoices()})}
 let sure=false;
-$('toAdult').onclick=()=>{fillVoices();$('rate').value=String(S.rate).replace(/^0/,'');$('fx').checked=S.fx;$('open').checked=S.open;sure=false;$('reset').textContent='Start progress over';$('adult').showModal()};
+$('toAdult').onclick=()=>{fillVoices();$('rate').value=String(S.rate).replace(/^0/,'');$('fx').checked=S.fx;$('top').value=S.top;sure=false;$('reset').textContent='Start progress over';$('adult').showModal()};
 $('voice').onchange=e=>{S.voice=e.target.value;save();say("Hi, friend! I'm Driver Bear! Let's count!")};
 $('rate').onchange=e=>{S.rate=+e.target.value;save();say("Hi, friend! I'm Driver Bear! Let's count!")};
 $('fx').onchange=e=>{S.fx=e.target.checked;save();pop()};
-$('open').onchange=e=>{S.open=e.target.checked;save();home()};
-$('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear progress';return}S.done={};save();home();sure=false;e.target.textContent='Progress cleared'};
+$('top').onchange=e=>{S.top=e.target.value;save()};
+$('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear progress';return}S.done={};S.lv={};S.met={};save();home();sure=false;e.target.textContent='Progress cleared'};
 $('shut').onclick=()=>$('adult').close();
 home();
 }
