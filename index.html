@@ -178,8 +178,6 @@ b{font-weight:800}
 .ears{display:flex;align-items:center;gap:22px;min-height:112px}.mic{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;position:relative;box-shadow:0 6px 0 #2b1b4540}.mic svg{width:52px;position:relative}.mic.on{background:var(--sun)}
 .mic.on::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:6px solid var(--sun);animation:listen 1.1s ease-out infinite}.mic.loud{scale:1.14}@keyframes listen{to{transform:scale(1.32);opacity:0}}
 .said{background:#ffffffb0;border-radius:99px;padding:8px 20px;min-height:48px;font-size:17px}
-.nomic{display:flex;align-items:center;gap:16px;background:var(--paper);border-radius:24px;padding:12px 20px;max-width:780px;font-size:17px;line-height:1.35}.nomic p{margin:0}.nomic .mic{width:60px;height:60px;flex:none;background:#e6def5;box-shadow:none}.nomic .mic svg{width:34px}.nomic .mic i{position:absolute;left:27px;top:6px;width:6px;height:48px;border-radius:3px;background:var(--red);transform:rotate(45deg)}.nomic .said{background:var(--sun);flex:none}
-@media(max-width:600px){.nomic{flex-wrap:wrap;justify-content:center;font-size:15px;gap:8px 12px;padding:10px 14px}.nomic p{flex:1;min-width:200px}}
 .stop .art>.tg{width:84px}.note{max-width:1100px;margin:22px auto 0;color:#fff;font-size:17px}
 @media(hover:hover){.act:hover{scale:1.05;z-index:4}}
 @media(orientation:portrait){.tell{flex-direction:column}.tell .thing{width:min(50vw,20vh)}.tell.solo .thing{width:min(74vw,38vh)}.acts2{width:100%}.acts2.n1 .act{width:min(90vw,48vh)}}
@@ -1085,7 +1083,7 @@ const means=(u,heard)=>{let t=heard.toLowerCase().replace(/[^a-z' ]/g,' ');for(c
   const main=FOR[u].t.split(' ').filter(w=>w.length>4&&!DULL.test(w));return words.some(x=>x.length>3&&!Object.keys(FOR).some(v=>v!==u&&FOR[v].ok.split(' ').some(w=>fits(x,w)))&&main.some(w=>near(x,w)<=(w.length>6?2:1)))};
 /* the microphone. The browser turns speech into words; deaf means it cannot, and he taps pictures instead. */
 const Ear=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-let deaf=false,why='',onDevice=false,tongue=/^en-(AU|CA|GB|IN|NZ|PH|ZA|US)$/.test(navigator.language)?navigator.language:'en-US';
+let deaf=false,onDevice=false,tongue=/^en-(AU|CA|GB|IN|NZ|PH|ZA|US)$/.test(navigator.language)?navigator.language:'en-US';
 const ear=()=>{const e=new(Ear());e.lang=tongue;e.interimResults=true;e.maxAlternatives=5;if(onDevice)e.processLocally=true;return e};
 const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z" fill="#2b1b45"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="#2b1b45" stroke-width="2.200" stroke-linecap="round"/></svg>';
 /* listens for about ms: 'yes', 'no' (heard something else), 'quiet' or 'deaf'. It never listens while Driver Bear is talking. */
@@ -1098,30 +1096,25 @@ const hear=(want,ms)=>new Promise(f=>{
     e.onstart=()=>{if(rec===e)mic.classList.add('on')};e.onspeechstart=()=>{if(rec===e){mic.classList.add('loud');until=Math.max(until,Date.now()+4000)}};
     e.onresult=v=>{if(rec!==e||talking||over)return;seen=Date.now();const all=[...v.results].flatMap(x=>[...x].map(y=>y.transcript));
       if(all.some(want))return end('yes');if(v.results[v.results.length-1].isFinal){if(all.some(x=>x.trim()))other=true;until=Math.min(until,Date.now()+3500)}else until=Math.max(until,Date.now()+3000)};
-    e.onerror=v=>{if(rec!==e)return;if(/not-allowed|audio-capture/.test(v.error)){hold=true;until=Date.now()+7000;if(++refused>1){why='blocked';end('deaf')}}
-      else if(v.error==='language-not-supported'&&tongue!=='en-US')tongue='en-US';else if(/network|service|language/.test(v.error)&&++lost>1){why='service';end('deaf')}};
+    e.onerror=v=>{if(rec!==e)return;if(/not-allowed|audio-capture/.test(v.error)){hold=true;until=Date.now()+7000;if(++refused>1)end('deaf')}
+      else if(v.error==='language-not-supported'&&tongue!=='en-US')tongue='en-US';else if(/network|service|language/.test(v.error)&&++lost>1)end('deaf')};
     e.onend=()=>{if(rec===e){rec=null;mic.classList.remove('on','loud')}};
     try{e.start()}catch(x){rec=null}};
   const tick=setInterval(()=>{if(r!==run){over=true;clearInterval(tick);return shut()}
     if(talking||document.hidden){shut();until=Math.max(until,Date.now()+5000);return}
-    if(Date.now()>until)if(refused)why='blocked';return end(refused?'deaf':other?'no':'quiet');begin()},200);
+    if(Date.now()>until)return end(refused?'deaf':other?'no':'quiet');begin()},200);
   mic.onclick=()=>{hold=false;until=Date.now()+ms;pop();begin()};picks.querySelector('.said').onclick=()=>end('yes');begin();hear.end=end});
 /* the first time, a grown-up chooses. The tap also lets the browser ask about the microphone. */
 const allowed=()=>new Promise(f=>{
   if(!Ear()||deaf||S.mic===0)return f();
-  if(S.mic){const r=run,q=navigator.permissions?.query({name:'microphone'});if(q)q.then(p=>{if(p.state==='denied'){deaf=true;why='blocked'}},()=>{}).then(()=>{if(r===run)f()});else f()}
   Ear().available?.({langs:[tongue],processLocally:true}).then(s=>onDevice=s==='available').catch(()=>{});
-  if(S.mic)return;
+  if(S.mic)return f();
   const d=$('micask'),r=run,go=v=>{d.onclose=null;d.close();if(v!==null){S.mic=v;save()}if(r!==run)return;if(!v){if(v===null)deaf=true;return f()}
-    let e,t;const ok=bad=>{if(!e)return;const x=e;e=null;clearTimeout(t);if(bad){deaf=true;why='blocked'}try{x.abort()}catch(y){}if(r===run)f()};
-    try{e=ear();e.onaudiostart=e.onstart=()=>ok();e.onend=()=>ok();e.onerror=v=>ok(/not-allowed|audio-capture/.test(v.error));t=setTimeout(ok,20000);e.start()}catch(x){deaf=true;why='blocked';f()}};
+    let e,t;const ok=bad=>{if(!e)return;const x=e;e=null;clearTimeout(t);if(bad)deaf=true;try{x.abort()}catch(y){}if(r===run)f()};
+    try{e=ear();e.onaudiostart=e.onstart=()=>ok();e.onend=()=>ok();e.onerror=v=>ok(/not-allowed|audio-capture/.test(v.error));t=setTimeout(ok,20000);e.start()}catch(x){ok(true)}};
   $('micyes').onclick=()=>go(1);$('micno').onclick=()=>go(0);d.onclose=()=>go(null);d.showModal()});
 const actCard=u=>`<button class="act" data-u="${u}" aria-label="${FOR[u].t}">${actArt(u)}</button>`;
 const usable=()=>!deaf&&S.mic&&Ear();
-/* when it cannot listen, say so, and say what to do */
-const sorry=()=>{if(S.mic===0||usable()||(Ear()&&!why))return;
-  picks.innerHTML=`<div class="nomic"><span class="mic">${MIC}<i></i></span><p><b>The microphone ${!Ear()||why==='service'?'does not work in this browser':'is blocked'}, so he can tap a picture.</b><br>${!Ear()||why==='service'?'To let him talk, open this game in Chrome, Edge or Safari.':'To let him talk, allow the microphone for this page, or open the game in Chrome, Edge or Safari.'}</p>${Ear()?'<button class="said">Try again</button>':''}</div>`;
-  const b=picks.querySelector('.said');if(b)b.onclick=()=>{deaf=false;why='';const l=cur;if(l)go(l)}};
 const tellMe=async u=>{
   const t=FOR[u].t,page=cards=>{yard.innerHTML=`<div class="tell ${cards.length?'':'solo'}"><div class="thing">${art(u)}</div>${cards.length?`<div class="acts2 n${cards.length}">${cards.map(actCard).join('')}</div>`:''}</div>`;return[...yard.querySelectorAll('.act')]};
   page([]);picks.innerHTML='';
@@ -1130,11 +1123,11 @@ const tellMe=async u=>{
   await say(askFor(u));
   if(usable()){beep(700,0,.12);const v=await hear(x=>means(u,x),9000);if(v==='yes')return right();if(v==='no')await say('Ooh, good try!')}
   /* a clue: pictures he can name or tap */
-  const two=mix([u,...unlike(u,usable()?1:2)]),cards=page(two);sorry();let pick;const tapped=new Promise(f=>pick=f);
+  const two=mix([u,...unlike(u,usable()?1:2)]),cards=page(two);let pick;const tapped=new Promise(f=>pick=f);
   const r=run;cards.forEach(c=>c.onclick=async()=>{if(c.classList.contains('no'))return;if(c.dataset.u===u)return pick('yes');c.classList.add('no');pop();if(cards.filter(x=>!x.classList.contains('no')).length<2&&usable())return pick('no');await say('Ooh, good try!');if(r===run)prompt_(askFor(u).split('! ')[1])});
   let done=false;tapped.then(()=>done=true);
   for(let i=0;i<two.length&&!done;i++){cards[i].classList.add('now');await Promise.race([say(`${i?'Or is':'Is'} it for ${FOR[two[i]].t}?`),tapped]);cards[i].classList.remove('now')}
-  let v;if(done)v=await tapped;else if(usable()){beep(700,0,.12);v=await Promise.race([hear(x=>means(u,x),10000),tapped]);hear.end?.('x');if(v==='deaf'){sorry();ask=askFor(u).split('! ')[1];v=await tapped}}else{ask=askFor(u).split('! ')[1];seen=Date.now();v=await tapped}
+  let v;if(done)v=await tapped;else if(usable()){beep(700,0,.12);v=await Promise.race([hear(x=>means(u,x),10000),tapped]);hear.end?.('x');if(v==='deaf'){ask=askFor(u).split('! ')[1];v=await tapped}}else{ask=askFor(u).split('! ')[1];seen=Date.now();v=await tapped}
   return v==='yes'?right():model()};
 const uses=Object.keys(FOR);
 L.push(...uses.map(u=>({id:'t-'+u,group:'t',name:cap1(u),art:art(u),play:async()=>{await allowed();await tellMe(u)}})));
