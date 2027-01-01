@@ -172,6 +172,17 @@ b{font-weight:800}
 @media(orientation:portrait){.draw{flex-direction:column}.model{width:min(30vw,17vh)}.mat{width:min(90vw,48vh)}}
 @media(max-height:480px) and (orientation:landscape){.mat{width:min(66vw,92vh)}}
 
+/* what is it for? */
+.tell{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);width:100%}.tell .thing{width:min(34vw,34vh);flex:none}.tell.solo .thing{width:min(64vw,46vh)}
+.acts2{display:flex;gap:clamp(10px,2vw,26px);justify-content:center;flex:0 1 auto;min-width:0}.act{flex:0 1 400px;min-width:0;border-radius:34px;position:relative;transition:scale .18s ease-out}.act .opp{width:min(100%,60vh);height:auto}.act.now{scale:1.08;z-index:4}.act.now .opp,.act.found .opp{border-color:var(--sun)}.act.no{opacity:.4;animation:wob .4s}.acts2.n1 .act{flex-basis:520px;width:min(54vw,70vh)}
+.ears{display:flex;align-items:center;gap:22px;min-height:112px}.mic{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;position:relative;box-shadow:0 6px 0 #2b1b4540}.mic svg{width:52px;position:relative}.mic.on{background:var(--sun)}
+.mic.on::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:6px solid var(--sun);animation:listen 1.1s ease-out infinite}.mic.loud{scale:1.14}@keyframes listen{to{transform:scale(1.32);opacity:0}}
+.said{background:#ffffffb0;border-radius:99px;padding:8px 20px;min-height:48px;font-size:17px}
+.stop .art>.tg{width:84px}.note{max-width:1100px;margin:22px auto 0;color:#fff;font-size:17px}
+@media(hover:hover){.act:hover{scale:1.05;z-index:4}}
+@media(orientation:portrait){.tell{flex-direction:column}.tell .thing{width:min(50vw,20vh)}.tell.solo .thing{width:min(74vw,38vh)}.acts2{width:100%}.acts2.n1 .act{width:min(90vw,48vh)}}
+@media(max-height:480px) and (orientation:landscape){.ears{min-height:70px}.mic{width:64px;height:64px}.mic svg{width:36px}.tell.solo .thing{width:44vh}.acts2.n1 .act{width:70vh}.tell{gap:14px}}
+
 /* magnify what can be chosen */
 .pick,.stop,.big,.round,#yard .an,#yard .bus,.chart button{transition:scale .18s ease-out}
 .pick:focus-visible,.pick:active,#yard .hint:active{scale:1.22;z-index:4}
@@ -295,9 +306,17 @@ dialog p{margin:10px 0}
   <label for="voice">Voice <select id="voice"></select></label>
   <label for="rate">Speed <select id="rate"><option value=".7">Slow</option><option value=".85">Gentle</option><option value="1">Normal</option></select></label>
   <label><input type="checkbox" id="fx"> Sound effects</label>
+  <label><input type="checkbox" id="mic"> Listen to his answers in "What is it for?" (uses the microphone)</label>
   <label for="top">Numbers <select id="top"><option value="">Get harder as he plays</option><option value="0">Up to 20</option><option value="1">Up to 50</option><option value="2">Up to 100</option></select></label>
   <p>Progress is kept in this browser only.</p>
   <div class="acts"><button id="reset">Start progress over</button><button class="done" id="shut">Done</button></div>
+</dialog>
+
+<dialog id="micask" aria-labelledby="mh">
+  <h2 id="mh">For a grown-up: may this game listen?</h2>
+  <p>In "What is it for?" he answers out loud. The game uses the microphone only while the yellow microphone button is lit.</p>
+  <p>Your browser turns his speech into words. To do that, it may send the sound to its own speech service, such as Google's or Apple's. The game itself saves no sound.</p>
+  <div class="acts"><button id="micno">Tap pictures instead</button><button class="done" id="micyes">Use the microphone</button></div>
 </dialog>
 
 <script>
@@ -989,7 +1008,132 @@ const WMIX={id:'w-mix',group:'mix',cat:'w',name:'Mix them up',play:async()=>{con
 L.push(WMIX);
 /* after a small letter, offer a word as soon as he knows all its letters */
 const nextWriting=l=>{const s=l.set||S.set||'abc',open=t=>L.find(x=>x.set===t&&!S.done[x.id]);return s!=='ABC'&&L.find(x=>x.word&&!S.done[x.id]&&[...x.word].every(c=>S.done['w-'+c]))||open(s)||open('word')||open('abc')||open('ABC')};
-const CATS={n:{title:'Numbers',colour:'#1f5fc4',mix:NMIX},o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX},d:{title:'Shapes',colour:'#b5530f',mix:DMIX},w:{title:'Writing',colour:'#2c7a4b',mix:WMIX}};
+/* what is it for? He answers out loud. Objects are drawn in a 100 x 100 space, what they are for in 200 x 140. */
+const put=(x,y,s,d,c='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}">${d}</g></g>`;
+const el=(x,y,a,b,c,more='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${more}/>`;
+const bub=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e6f7ff" stroke="#7cc9e6" stroke-width="1.6"/>`).join('');
+const steam=(x,y)=>`<g class="bob">${ln(`M${x} ${y}q-6-7 0-13t0-13M${x+13} ${y}q-6-7 0-13t0-13M${x+26} ${y}q-6-7 0-13t0-13`,'#9aa7c4',3.4)}</g>`;
+const pan=rc(18,24,38,13,'#4a3d68',4)+rc(54,27,30,5,'#2b1b45',2);
+const USE={
+ stove:rc(12,32,76,58,'#e9edf6',6)+rc(12,32,76,14,'#b9c3da',5)+[24,37,63,76].map(x=>ci(x,39,4,'#e23b2e')).join('')+rc(22,52,56,30,'#4a3d68',5)+rc(28,58,44,18,'#ffb400',3)+rc(22,27,24,5,'#2b1b45',2)+rc(54,27,24,5,'#2b1b45',2)+rc(18,90,8,5,'#2b1b45',1)+rc(74,90,8,5,'#2b1b45',1),
+ bed:rc(6,24,8,62,'#8a5a34',3)+rc(86,44,8,42,'#8a5a34',3)+rc(10,58,80,18,'#a8733f',3)+rc(12,48,76,14,'#fff',5)+rc(15,38,26,15,'#dbe8ff',7)+pt('M40 44h42q6 0 6 6v20H40z','#1f4fd1')+ln('M52 46v22M64 46v22M76 46v22','#7fa9e6',3),
+ toothbrush:`<g transform="rotate(-38 50 50)">${rc(4,46,92,10,'#35b8d8',5)}${rc(66,40,28,8,'#fff',2)}${[69,75,81,87].map(x=>rc(x,30,4.5,14,'#7cc9e6',1)).join('')}${pt('M64 30q4-12 12-7 4-10 12-3 10-1 8 10z','#fff')}${ln('M66 29q5-9 11-5 4-8 11-2 7-1 7 7','#8be0c4',3)}</g>`,
+ soap:rc(14,44,72,38,'#ff9fc4',16)+rc(22,50,56,24,'#ffc3da',11)+ln('M36 62h28','#f0489a',4)+bub([[24,34,9],[44,24,12],[66,32,8],[80,20,6]]),
+ scissors:ln('M34 66L72 12M66 66L28 12','#aeb9d0',8)+ci(50,42,4,'#4a3d68')+[28,72].map(x=>`<circle cx="${x}" cy="76" r="13" fill="none" stroke="#e23b2e" stroke-width="8"/>`).join(''),
+ pencil:`<g transform="rotate(45 50 50)">${rc(40,6,20,12,'#ff9fc4',4)}${rc(40,16,20,7,'#aeb9d0',0)}${rc(40,22,20,50,'#ffd02e',0)}${rc(47,22,6,50,'#ffb400',0)}${pt('M40 72h20L50 96z','#ffe0b8')}${pt('M46 86h8l-4 10z','#2b1b45')}</g>`,
+ book:pt('M50 26q-18-14-42-8v58q24-6 42 8 18-14 42-8V18q-24-6-42 8z','#1f4fd1')+pt('M50 28q-16-11-37-7v50q21-4 37 7z','#fff')+pt('M50 28q16-11 37-7v50q-21-4-37 7z','#f1f3fa')+ln('M20 34q12-2 22 4M20 46q12-2 22 4M20 58q12-2 22 4','#b9c3da',3)+star5(69,47,12,'#ffb400'),
+ umbrella:pt('M8 50a42 40 0 0 1 84 0q-7-7-14 0-7-7-14 0-7-7-14 0-7-7-14 0-7-7-14 0-7-7-14 0z','#e23b2e')+pt('M36 48Q38 22 50 10q12 12 14 38-7-5-14 2-7-7-14-2z','#ffd02e')+ln('M50 50v32q0 9-8 9t-8-8','#4a3d68',5)+rc(48,5,4,8,'#4a3d68',2),
+ cup:pt('M22 26h48l-4 56q-1 8-9 8H35q-8 0-9-8z','#35b8d8')+`<path d="M69 38q20-2 18 14T66 68" fill="none" stroke="#35b8d8" stroke-width="7"/>`+el(46,27,24,6,'#1b8fae')+el(46,28,19,4,'#fff')+star5(46,58,11,'#ffd02e'),
+ spoon:`<g transform="rotate(38 50 50)">${el(50,24,17,22,'#b9c3da')}${el(50,23,11,15,'#dfe5f2')}${rc(46,42,8,52,'#b9c3da',4)}</g>`,
+ chair:rc(24,8,9,82,'#a8733f',3)+rc(67,50,9,40,'#8a5a34',3)+rc(24,12,46,9,'#c98a4a',3)+rc(24,27,46,9,'#c98a4a',3)+rc(61,8,9,44,'#a8733f',3)+rc(20,48,60,11,'#e0a45a',4),
+ car:THINGS.vehicles.car, ball:THINGS.toys.ball, plane:THINGS.vehicles.plane,
+ broom:`<g transform="rotate(24 50 50)">${rc(46,0,7,62,'#a8733f',3)}${rc(36,58,27,8,'#e23b2e',3)}${pt('M36 66h27l8 30H28z','#ffd02e')}${ln('M42 70l-4 22M50 70v22M57 70l4 22','#d98a00',2.4)}</g>`,
+ key:`<circle cx="30" cy="36" r="18" fill="none" stroke="#ffb400" stroke-width="11"/>`+ln('M43 49L82 88M66 72l10-10M75 81l9-9','#ffb400',9),
+ phone:rc(27,6,46,88,'#2b1b45',9)+rc(32,15,36,62,'#8be0f4',3)+ci(50,85.5,4,'#b9c3da')+[[39,26],[50,26],[61,26],[39,38],[50,38],[61,38]].map(([x,y],i)=>rc(x-4,y-4,8,8,['#e23b2e','#ffd02e','#3f9a3c','#7b3fc4','#fff','#f0489a'][i],2)).join('')+ci(50,62,9,'#3f9a3c')+ln('M46 59q0 7 8 7','#fff',3),
+ clock:ci(50,52,38,'#e23b2e')+ci(50,52,31,'#fff')+range(0,11).map(i=>`<rect x="48.600" y="24" width="2.800" height="${i%3?4:7}" fill="#2b1b45" transform="rotate(${i*30} 50 52)"/>`).join('')+ln('M50 52V33','#2b1b45',4.5)+ln('M50 52l14 8','#1f4fd1',4)+ci(50,52,3.6,'#e23b2e')+ci(24,15,9,'#ffd02e')+ci(76,15,9,'#ffd02e')+ln('M24 84l-6 8M76 84l6 8','#2b1b45',5),
+ lamp:pt('M34 12h32l16 36H18z','#ffd02e')+pt('M34 12h12L36 48H18z','#ffe27a')+rc(46,48,8,32,'#a8733f',1)+el(50,84,24,7,'#8a5a34')+ln('M66 50v12','#4a3d68',2)+ci(66,64,3,'#4a3d68'),
+ camera:rc(8,30,84,54,'#4a3d68',9)+rc(34,20,32,14,'#4a3d68',4)+rc(8,44,84,8,'#7b3fc4',0)+ci(50,57,22,'#dfe5f2')+ci(50,57,16,'#2b1b45')+ci(50,57,10,'#35b8d8')+ci(45,52,4,'#fff')+rc(74,35,11,6,'#ffd02e',2)+rc(15,25,13,6,'#e23b2e',2),
+ fridge:rc(22,4,56,88,'#dfe8f4',7)+ln('M22 36h56','#9fb0cc',3)+rc(29,16,5,14,'#7d8fb0',2)+rc(29,44,5,20,'#7d8fb0',2)+rc(27,92,8,4,'#4a3d68',1)+rc(65,92,8,4,'#4a3d68',1)+star5(60,20,8,'#e23b2e')+ci(62,54,5,'#3f9a3c')+rc(52,64,12,9,'#ffb400',2),
+ bath:pt('M8 48h84v8q0 28-26 28H34Q8 84 8 56z','#fff')+rc(4,43,92,9,'#dfe5f2',4)+pt('M26 82l-5 10M74 82l5 10','none')+ln('M27 84l-4 8M73 84l4 8','#ffb400',6)+ln('M82 42V22q0-9-9-9t-9 8','#aeb9d0',6)+bub([[22,37,8],[35,33,11],[50,37,8]])+pt('M8 56v2q2 26 26 26h32q24 0 26-26v-2z','#eef3fb'),
+ towel:rc(10,12,80,7,'#8a5a34',3)+rc(22,13,56,74,'#35b8d8',4)+rc(22,62,56,6,'#fff',0)+rc(22,72,56,6,'#ffd02e',0)+ln('M26 87v6M34 87v6M42 87v6M50 87v6M58 87v6M66 87v6M74 87v6','#35b8d8',3)+rc(70,13,8,74,'#1b8fae',3),
+ hammer:`<g transform="rotate(-35 50 50)">${rc(45,26,11,70,'#c98a4a',4)}${rc(24,10,50,20,'#7d8fb0',4)}${pt('M24 12L8 6q0 14 16 18z','#7d8fb0')}${rc(70,7,9,26,'#5f6f90',3)}</g>`};
+const art=u=>`<svg class="tg" viewBox="0 0 100 100" aria-hidden="true">${USE[u]}</svg>`;
+const bed2=rc(8,46,10,84,'#8a5a34',4)+rc(184,76,10,54,'#8a5a34',4)+rc(14,98,172,20,'#a8733f',3)+rc(16,84,168,20,'#fff',8)+rc(20,64,62,30,'#dbe8ff',14);
+const wall=(a,b)=>`<path d="M0 0h200v140H0z" fill="${a}"/><path d="M0 112h200v28H0z" fill="${b}"/>`;
+const rain=[[20,0],[62,8],[104,2],[146,10],[184,0],[40,14],[124,16]].map(([x,y],i)=>`<g class="drip" style="animation-delay:-${i*.27}s">${ln(`M${x} ${y}l-3 11`,'#3f7fd6',3.4)}</g>`).join('');
+/* t: what it is for. ok: words that count, ends left off where any ending will do. b: the picture of it. no: what would be confusing next to it */
+const FOR={
+ stove:{t:'cooking',ok:'cook bak food fry dinner lunch breakfast egg soup pan pot hot heat boil mak meal noodle rice kitchen fire',b:wall('#ffe8c4','#e0a45a')+posed('bear',6,16,84,null,-62)+put(96,42,.96,USE.stove)+put(98,35,.9,pan)+steam(118,53)},
+ bed:{t:'sleeping',ok:'sleep asleep nap rest night tired lie lay dream bedtime snooze pillow',b:wall('#4a4f9a','#343878')+bed2+`<svg x="18" y="38" width="62" height="62" viewBox="10 14 80 80">${head('panda')}</svg>`+pt('M70 82h106q10 0 10 10v22H70z','#e23b2e')+[88,112,136,160].map(x=>rc(x,82,7,32,'#ff8a7a',0)).join('')+`<g class="bob" fill="#fff" font-weight="800"><text x="86" y="56" font-size="18">z</text><text x="104" y="42" font-size="24">z</text><text x="126" y="26" font-size="30">z</text></g>`},
+ toothbrush:{t:'brushing teeth',ok:'brush teeth tooth clean mouth',b:wall('#cdeef8','#8fd3e8')+`<svg x="18" y="2" width="136" height="136" viewBox="4 8 92 92">${head('lion')}</svg>`+put(82,42,.8,USE.toothbrush,'rattle')+bub([[74,98,7],[90,106,9],[64,108,5],[104,98,5]])},
+ soap:{t:'washing hands',ok:'wash hand clean bubbl dirty germ shower bath',b:wall('#d5f2ff','#9bdcf2')+ln('M128 10v20q0 14-14 14H96','#aeb9d0',11)+`<g class="drip">${ln('M97 58v16','#35b8d8',7)}</g>`+put(18,58,1,pt('M0 30q0-22 24-22 30 0 34 24 2 26-24 30-34 2-34-32z','#c98a4a')+ci(28,36,12,'#ffd9a8'),'rattle')+put(100,58,1,pt('M58 30q0-22-24-22Q4 8 0 32q-2 26 24 30 34 2 34-32z','#c98a4a')+ci(30,36,12,'#ffd9a8'),'rattle')+`<g class="bob">${bub([[82,92,14],[98,80,10],[108,104,13],[90,114,9],[74,74,7],[122,70,6]])}</g>`+put(150,92,.42,USE.soap)},
+ scissors:{t:'cutting',ok:'cut snip chop slice paper craft hair',b:wall('#ffe3ef','#f7b3d0')+`<g transform="rotate(-4 100 90)">${rc(20,62,160,58,'#fff',3)}${ln('M110 90h66','#2b1b45',2).replace('/>',' stroke-dasharray="1 8"/>')}${pt('M20 86h80v8H20z','#f7b3d0')}</g>`+`<g transform="translate(62 128) rotate(90 0 0) translate(-86 -74) scale(.86)"><g class="rattle">${USE.scissors}</g></g>`},
+ pencil:{t:'drawing',ok:'draw writ colour color pictur letter scribbl sketch homework paper name',b:wall('#fff1cf','#ffd98a')+rc(18,22,130,100,'#fff',4)+ci(56,60,17,'none').replace('/>',' stroke="#ffb400" stroke-width="5"/>')+ln('M56 34v-7M56 93v-7M30 60h-5M87 60h-5','#ffb400',4)+ln('M34 112q12-14 24 0t24 0 22-4','#3f9a3c',5)+put(86,18,.95,USE.pencil.replace('rotate(45','rotate(38'),'rattle')},
+ book:{t:'reading',ok:'read stor look page learn bedtime pictur word',b:wall('#dff3d2','#a5d98a')+posed('rabbit',54,0,92,null,null)+put(50,58,1,USE.book,'bob')+ci(56,104,9,'#fff')+ci(144,104,9,'#fff')},
+ umbrella:{t:'keeping dry',ok:'dry rain wet water',b:wall('#a9c3dc','#7f9fbd')+rain+posed('frog',36,44,72,null,-80)+put(48,-10,1.16,USE.umbrella)},
+ cup:{t:'drinking',ok:'drink water milk juice sip thirsty tea coffee pour',b:wall('#ffe0c9','#f5b48a')+posed('cat',46,8,92,62,null)+put(86,58,.62,`<g transform="rotate(-16 50 50)">${USE.cup}</g>`,'bob')+ci(98,92,8,'#ffa63d')},
+ spoon:{t:'eating',ok:'eat ate food soup cereal yum hungry dinner lunch breakfast rice porridge scoop stir feed ice',b:wall('#fff0c2','#ffd070')+posed('pig',40,0,92,null,-64)+put(92,26,.56,`<g transform="rotate(-70 50 50)">${USE.spoon}</g>`,'bob')+pt('M46 104h80q-4 30-40 30t-40-30z','#1f4fd1')+el(86,104,40,7,'#ffb06a')},
+ chair:{t:'sitting',ok:'sit sat seat rest table',b:wall('#e6def5','#bda9e0')+put(50,20,1.14,rc(24,8,9,82,'#a8733f',3)+rc(67,8,9,82,'#a8733f',3)+rc(24,12,50,9,'#c98a4a',3))+posed('fox',60,2,80,null,null)+put(50,20,1.14,rc(14,72,72,12,'#e0a45a',4)+rc(20,84,9,22,'#8a5a34',2)+rc(71,84,9,22,'#8a5a34',2))+el(86,112,10,8,'#f08a3c')+el(116,112,10,8,'#f08a3c')},
+ car:{t:'driving',ok:'driv drove go ride road travel vroom trip fast school',b:wall('#9fe3e4','#4a3d68')+`<g class="zoom">${ln('M150 126h26M60 126h26M-20 126h26M220 126h26','#ffd02e',5)}</g><g class="rattle">${`<svg x="82" y="18" width="44" height="44" viewBox="10 14 80 80">${head('bear')}</svg>`}${put(28,8,1.4,USE.car.replace(/<path d="M29[^>]*>/,''))}</g>`},
+ ball:{t:'playing',ok:'play kick throw catch bounc roll game football soccer basketball fun toss',b:wall('#b8ecf5','#5bb54a')+posed('chick',8,14,82,62,-70)+`<g class="jump">${put(112,46,.62,USE.ball)}</g>`},
+ broom:{t:'sweeping',ok:'sweep swept clean floor dust dirty dirt mess tidy rubbish',b:wall('#ffe8c4','#d9a45a')+posed('mouse',20,8,86,null,-50)+put(84,26,1.04,USE.broom.replace('rotate(24','rotate(-16'),'rattle')+`<g class="bob">${ci(166,122,7,'#b9a58a')+ci(180,114,5,'#cdbb9f')+ci(184,126,4,'#b9a58a')}</g>`},
+ key:{t:'opening doors',ok:'open door lock unlock house home car shut close',b:wall('#dbe2f3','#9fb0cc')+rc(104,8,70,112,'#7a4a24',4)+rc(110,14,58,106,'#c4552d',2)+rc(118,24,42,34,'#a8431f',2)+rc(118,72,42,36,'#a8431f',2)+ci(118,66,7,'#ffd02e')+put(36,38,.7,`<g transform="rotate(-45 50 50)">${USE.key}</g>`,'nope')},
+ phone:{t:'talking',ok:'talk call speak spoke hello chat ring mummy mommy mum mom daddy dad grandma grandpa message video game',b:wall('#ffe3ef','#f7b3d0')+posed('panda',12,8,90,null,-118)+put(74,26,.42,USE.phone)+`<g class="bob">${pt('M128 24h54q10 0 10 10v22q0 10-10 10h-36l-14 14 2-14h-6q-10 0-10-10V34q0-10 10-10z','#fff')+[138,155,172].map(x=>ci(x,45,5,'#1f4fd1')).join('')}</g>`},
+ clock:{t:'telling the time',ok:'time clock hour minute late wake morning alarm number tell o\'clock oclock',b:wall('#e6def5','#bda9e0')+put(50,18,1,USE.clock,'rattle')+ln('M36 30l-12-8M34 48H18M164 30l12-8M166 48h16','#ffb400',5)},
+ lamp:{t:'giving light',ok:'light bright dark see night shine glow',b:wall('#2f2a63','#221d4d')+`<circle cx="130" cy="58" r="58" fill="#ffe27a" opacity=".35" class="twk"/><circle cx="130" cy="58" r="40" fill="#ffe27a" opacity=".45"/>`+posed('bear',14,16,80,null,-50)+put(84,22,.94,USE.lamp)},
+ camera:{t:'taking pictures',ok:'pictur photo snap selfie cheese film video shoot',b:wall('#cdeef8','#8fd07a')+posed('fox',6,10,86,null,-62)+put(78,40,.56,USE.camera)+`<g class="twk">${star5(146,46,17,'#ffe27a')}</g>`+`<svg x="148" y="62" width="50" height="76" viewBox="4 0 92 140">${bodyOf('chick',150,-150)}${head('chick')}</svg>`},
+ fridge:{t:'keeping food cold',ok:'cold cool food milk ice fresh drink store eat freez juice',b:wall('#d5ecff','#a9cdee')+rc(62,4,76,128,'#dfe8f4',8)+rc(69,11,62,114,'#f8fcff',4)+[48,86].map(y=>rc(69,y,62,4,'#a9bcd8',0)).join('')+put(74,16,.3,THINGS.food.apple)+put(100,16,.3,THINGS.food.cake)+put(74,55,.3,THINGS.food.bread)+rc(108,58,13,28,'#fff',2)+rc(108,66,13,10,'#1f4fd1',0)+put(84,92,.32,THINGS.food.banana)+rc(138,4,34,128,'#c5d3e8',5)+`<g class="bob">${ln('M40 30v18M31 39h18M34 33l12 12M46 33L34 45M28 88v14M21 95h14M23 90l10 10M33 90L23 100','#3f9fd6',3)}</g>`},
+ plane:{t:'flying',ok:'fly flew sky air holiday travel trip high up away',b:wall('#7fd0ee','#7fd0ee')+`<g class="creep">${[[30,30],[150,112],[96,22]].map(([x,y])=>el(x,y,24,10,'#fff')+ci(x-6,y-7,10,'#fff')+ci(x+8,y-5,8,'#fff')).join('')}</g>`+put(42,18,1.16,USE.plane,'bob')},
+ bath:{t:'getting clean',ok:'clean wash bath bubbl water splash dirty shower duck swim',b:wall('#cdeef8','#8fd3e8')+`<svg x="62" y="6" width="74" height="74" viewBox="10 14 80 80">${head('pig')}</svg>`+put(30,6,1.4,pt('M8 48h84v8q0 28-26 28H34Q8 84 8 56z','#fff')+rc(4,48,92,9,'#dfe5f2',4)+ln('M27 86l-4 7M73 86l4 7','#ffb400',6))+`<g class="bob">${bub([[52,66,12],[70,72,9],[134,70,12],[150,64,8],[118,74,7],[40,50,6],[158,42,7]])}</g>`},
+ towel:{t:'drying off',ok:'dry wet wip bath swim shower water',b:wall('#dff3d2','#a5d98a')+`<svg x="52" y="0" width="96" height="96" viewBox="6 10 88 88">${head('rabbit')}</svg>`+`<g class="rattle">${pt('M36 138q2-50 36-56 28 14 56 0 34 6 36 56z','#35b8d8')+pt('M36 126h128l1 7H35z','#ffd02e')+ln('M100 90q-6 24 2 48','#1b8fae',4)}</g>`+ln('M40 30l-5 9M164 26l5 9M30 62l-5 9','#3f7fd6',4)},
+ hammer:{t:'hitting nails',ok:'hit nail bang build fix hammer wood knock mak tool repair',b:wall('#ffe0c9','#d99a5e')+rc(14,104,172,24,'#a8733f',3)+ln('M22 112h60M96 120h76','#8a5a34',2.4)+rc(117,82,6,26,'#7d8fb0',1)+rc(111,78,18,6,'#5f6f90',2)+put(44,9,.9,USE.hammer.replace('rotate(-35','rotate(80'),'jolt')+ln('M136 74l10-8M140 86h12M102 74l-8-8','#ffb400',4)}};
+const actArt=u=>`<svg class="opp a" viewBox="0 0 200 140" aria-hidden="true">${FOR[u].b}</svg>`;
+/* how each is said */
+const PLURAL={scissors:1},BARE={soap:1,scissors:1},an=u=>BARE[u]?u:(/^[aeiou]/.test(u)?'an ':'a ')+u,isFor=u=>`${cap1(an(u))} ${PLURAL[u]?'are':'is'} for ${FOR[u].t}!`;
+const askFor=u=>`${PLURAL[u]?'These are':'This is'} ${an(u)}! What ${PLURAL[u]?'are':'is'} ${an(u)} for?`;
+/* never offered side by side, because either answer could be right */
+const ALIKE=['soap bath broom toothbrush towel','towel umbrella','cup spoon fridge stove','pencil book','car plane key','bed chair','ball phone','hammer key'].map(x=>x.split(' '));
+const unlike=(u,n)=>{const got=[];for(const v of mix(Object.keys(FOR)))if(v!==u&&got.length<n&&!ALIKE.some(g=>g.includes(v)&&(g.includes(u)||got.some(w=>g.includes(w)))))got.push(v);return got};
+/* does what was heard fit? Any one good word is enough, with any ending, and near misses count because small children are often misheard. */
+const near=(a,b)=>{let p=range(0,b.length);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
+const fits=(t,w)=>w.length>3?t.startsWith(w):t===w||w.length>2&&new RegExp(`^${w}${w.at(-1)}?(e|es|s|ed|er|ing|y)?$`).test(t);
+const DULL=/^(getting|giving|telling|keeping|keep|taking|making|using|going)$/;
+const means=(u,heard)=>{let t=heard.toLowerCase().replace(/[^a-z' ]/g,' ');for(const own of[u,u==='toothbrush'?'tooth brush':u])t=t.replace(new RegExp(`\\b${own}(es|s)?\\b`,'g'),' ');
+  const ok=FOR[u].ok.split(' '),words=t.split(/\s+/).filter(x=>x&&!DULL.test(x));if(words.some(x=>ok.some(w=>fits(x,w))))return true;
+  const main=FOR[u].t.split(' ').filter(w=>w.length>4&&!DULL.test(w));return words.some(x=>x.length>3&&!Object.keys(FOR).some(v=>v!==u&&FOR[v].ok.split(' ').some(w=>fits(x,w)))&&main.some(w=>near(x,w)<=(w.length>6?2:1)))};
+/* the microphone. The browser turns speech into words; deaf means it cannot, and he taps pictures instead. */
+const Ear=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+let deaf=false,onDevice=false,tongue=/^en-(AU|CA|GB|IN|NZ|PH|ZA|US)$/.test(navigator.language)?navigator.language:'en-US';
+const ear=()=>{const e=new(Ear());e.lang=tongue;e.interimResults=true;e.maxAlternatives=5;if(onDevice)e.processLocally=true;return e};
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z" fill="#2b1b45"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="#2b1b45" stroke-width="2.200" stroke-linecap="round"/></svg>';
+/* listens for about ms: 'yes', 'no' (heard something else), 'quiet' or 'deaf'. It never listens while Driver Bear is talking. */
+const hear=(want,ms)=>new Promise(f=>{
+  const r=run;picks.innerHTML=`<div class="ears"><button class="mic" aria-label="Talk now">${MIC}</button><button class="said">He said it</button></div>`;
+  const mic=picks.querySelector('.mic');let rec=null,until=Date.now()+ms,other=false,over=false,refused=0,hold=false,lost=0;
+  const shut=()=>{const e=rec;rec=null;mic.classList.remove('on','loud');try{e?.abort()}catch(x){}};
+  const end=v=>{if(over)return;over=true;clearInterval(tick);shut();if(r===run){if(v==='deaf')deaf=true;picks.innerHTML='';f(v)}};
+  const begin=()=>{if(over||rec||hold||talking||document.hidden)return;const e=rec=ear();
+    e.onstart=()=>{if(rec===e)mic.classList.add('on')};e.onspeechstart=()=>{if(rec===e){mic.classList.add('loud');until=Math.max(until,Date.now()+4000)}};
+    e.onresult=v=>{if(rec!==e||talking||over)return;seen=Date.now();const all=[...v.results].flatMap(x=>[...x].map(y=>y.transcript));
+      if(all.some(want))return end('yes');if(v.results[v.results.length-1].isFinal){if(all.some(x=>x.trim()))other=true;until=Math.min(until,Date.now()+3500)}else until=Math.max(until,Date.now()+3000)};
+    e.onerror=v=>{if(rec!==e)return;if(/not-allowed|audio-capture/.test(v.error)){hold=true;until=Date.now()+7000;if(++refused>1)end('deaf')}
+      else if(v.error==='language-not-supported'&&tongue!=='en-US')tongue='en-US';else if(/network|service|language/.test(v.error)&&++lost>1)end('deaf')};
+    e.onend=()=>{if(rec===e){rec=null;mic.classList.remove('on','loud')}};
+    try{e.start()}catch(x){rec=null}};
+  const tick=setInterval(()=>{if(r!==run){over=true;clearInterval(tick);return shut()}
+    if(talking||document.hidden){shut();until=Math.max(until,Date.now()+5000);return}
+    if(Date.now()>until)return end(refused?'deaf':other?'no':'quiet');begin()},200);
+  mic.onclick=()=>{hold=false;until=Date.now()+ms;pop();begin()};picks.querySelector('.said').onclick=()=>end('yes');begin();hear.end=end});
+/* the first time, a grown-up chooses. The tap also lets the browser ask about the microphone. */
+const allowed=()=>new Promise(f=>{
+  if(!Ear()||deaf||S.mic===0)return f();
+  Ear().available?.({langs:[tongue],processLocally:true}).then(s=>onDevice=s==='available').catch(()=>{});
+  if(S.mic)return f();
+  const d=$('micask'),r=run,go=v=>{d.onclose=null;d.close();if(v!==null){S.mic=v;save()}if(r!==run)return;if(!v){if(v===null)deaf=true;return f()}
+    let e,t;const ok=bad=>{if(!e)return;const x=e;e=null;clearTimeout(t);if(bad)deaf=true;try{x.abort()}catch(y){}if(r===run)f()};
+    try{e=ear();e.onaudiostart=e.onstart=()=>ok();e.onend=()=>ok();e.onerror=v=>ok(/not-allowed|audio-capture/.test(v.error));t=setTimeout(ok,20000);e.start()}catch(x){ok(true)}};
+  $('micyes').onclick=()=>go(1);$('micno').onclick=()=>go(0);d.onclose=()=>go(null);d.showModal()});
+const actCard=u=>`<button class="act" data-u="${u}" aria-label="${FOR[u].t}">${actArt(u)}</button>`;
+const usable=()=>!deaf&&S.mic&&Ear();
+const tellMe=async u=>{
+  const t=FOR[u].t,page=cards=>{yard.innerHTML=`<div class="tell ${cards.length?'':'solo'}"><div class="thing">${art(u)}</div>${cards.length?`<div class="acts2 n${cards.length}">${cards.map(actCard).join('')}</div>`:''}</div>`;return[...yard.querySelectorAll('.act')]};
+  page([]);picks.innerHTML='';
+  const right=async()=>{ask='';ding();picks.innerHTML='';const[c]=page([u]);c.classList.add('found');bump(yard.querySelector('.thing'),'cheer');await say(`${cheers()} ${isFor(u)}`);await wait(700)};
+  const model=async()=>{ask='';picks.innerHTML='';const[c]=page([u]);c.classList.add('found');await say(`${isFor(u)}${usable()?` Can you say ${t}?`:''}`);if(usable()){if(await hear(x=>x.trim().length>1,7000)==='yes'){ding();await say(cheers())}}await wait(500)};
+  await say(askFor(u));
+  if(usable()){beep(700,0,.12);const v=await hear(x=>means(u,x),9000);if(v==='yes')return right();if(v==='no')await say('Ooh, good try!')}
+  /* a clue: pictures he can name or tap */
+  const two=mix([u,...unlike(u,usable()?1:2)]),cards=page(two);let pick;const tapped=new Promise(f=>pick=f);
+  const r=run;cards.forEach(c=>c.onclick=async()=>{if(c.classList.contains('no'))return;if(c.dataset.u===u)return pick('yes');c.classList.add('no');pop();if(cards.filter(x=>!x.classList.contains('no')).length<2&&usable())return pick('no');await say('Ooh, good try!');if(r===run)prompt_(askFor(u).split('! ')[1])});
+  let done=false;tapped.then(()=>done=true);
+  for(let i=0;i<two.length&&!done;i++){cards[i].classList.add('now');await Promise.race([say(`${i?'Or is':'Is'} it for ${FOR[two[i]].t}?`),tapped]);cards[i].classList.remove('now')}
+  let v;if(done)v=await tapped;else if(usable()){beep(700,0,.12);v=await Promise.race([hear(x=>means(u,x),10000),tapped]);hear.end?.('x');if(v==='deaf'){ask=askFor(u).split('! ')[1];v=await tapped}}else{ask=askFor(u).split('! ')[1];seen=Date.now();v=await tapped}
+  return v==='yes'?right():model()};
+const uses=Object.keys(FOR);
+L.push(...uses.map(u=>({id:'t-'+u,group:'t',name:cap1(u),art:art(u),play:async()=>{await allowed();await tellMe(u)}})));
+const TMIX={id:'t-mix',group:'mix',cat:'t',name:'Mix them up',play:async()=>{await allowed();const d=uses.filter(u=>S.done['t-'+u]),five=mix(d.length>4?d:uses).slice(0,5);for(let i=0;i<5;i++){dots(i,5);await tellMe(five[i])}}};
+L.push(TMIX);
+const CATS={n:{title:'Numbers',colour:'#1f5fc4',mix:NMIX},o:{title:'Opposites',colour:'#7b3fc4',mix:MIX},e:{title:'Emotions',colour:'#c92f6d',mix:EMIX},s:{title:'Categories',colour:'#0f7d8a',mix:SMIX},d:{title:'Shapes',colour:'#b5530f',mix:DMIX},w:{title:'Writing',colour:'#2c7a4b',mix:WMIX},t:{title:'What is it for?',colour:'#a63a2a',mix:TMIX}};
 for(const[k,v]of Object.entries({opp1:['hot','big','up'],opp2:['fast','day','full'],opp3:['happy','open','wet']}))if(S.done[k]){v.forEach(p=>S.done['o-'+p]=1);delete S.done[k]}
 /* numbers finished in the first version of the lessons stay lit on the chart */
 for(const[k,a,b]of[['warm',1,20],['tens',1,10],['n2',21,30],['cross',1,1],['n3',31,40],['n4',41,50],['ten',1,1],['odd',1,1],['twins',1,1]])if(S.done[k]){range(a,b).forEach(n=>S.met[n]=1);delete S.done[k]}
@@ -1016,8 +1160,8 @@ let place='home';
 const out=()=>CATS[place]?category(place):home();
 const category=g=>{place=g;$('catName').textContent=CATS[g].title;$('cat').style.background=CATS[g].colour;stop();cur=null;$('play').hidden=$('home').hidden=true;$('cat').hidden=false;$('pairs').className=g==='n'?'few':g==='d'?'few four':g==='w'?'write':'';const set=g==='w'?S.set||'abc':undefined;$('pairs').innerHTML=(set?`<div class="tabs">${Object.entries(SETS).map(([k,t])=>`<button data-set="${k}" aria-pressed="${k===set}">${t}</button>`).join('')}</div>`:'')+tiles(g,set?L.find(l=>l.set===set&&!S.done[l.id]):nextIn(g),set);wire();document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.set=b.dataset.set;save();pop();category('w')})};
 const home=()=>{place='home';stop();$('play').hidden=$('cat').hidden=true;$('home').hidden=false;cur=null;
-  $('stops').innerHTML=`<h2>Numbers</h2><button class="wide" id="toNum" style="background:${CATS.n.colour}"><span class="fan">${Object.keys(GAMES).map(nCard).join('')}${numArt(20,'chick','#ffdcb8')}</span><span>5 games, like Fill the bus and Number train</span></button><h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button><h2>Shapes</h2><button class="wide" id="toDraw" style="background:${CATS.d.colour}"><span class="fan">${['circle','star','square','heart','triangle','diamond'].map(shapeArt).join('')}</span><span>Draw ${Object.keys(SHAPES).length} biscuit shapes with a finger</span></button><h2>Writing</h2><button class="wide" id="toWrite" style="background:${CATS.w.colour}"><span class="fan">${glyphArt('a')+glyphArt('B')+glyphArt('c')+['cat','car','bus'].map(pictArt).join('')}</span><span>Letters a to z, then words like cat and car</span></button>`;
-  for(const[id,g]of[['toNum','n'],['toOpp','o'],['toEmo','e'],['toCat','s'],['toDraw','d'],['toWrite','w']])$(id).onclick=()=>{category(g);scrollTo(0,0)}};
+  $('stops').innerHTML=`<h2>Numbers</h2><button class="wide" id="toNum" style="background:${CATS.n.colour}"><span class="fan">${Object.keys(GAMES).map(nCard).join('')}${numArt(20,'chick','#ffdcb8')}</span><span>5 games, like Fill the bus and Number train</span></button><h2>Opposites</h2><button class="wide" id="toOpp"><span class="fan">${['hot','big','day','happy','fast','loud'].map((p,i)=>oppArt(p,i%2?'b':'a')).join('')}</span><span>${pairs.length} pairs, like hot and cold</span></button><h2>Emotions</h2><button class="wide" id="toEmo" style="background:${CATS.e.colour}"><span class="fan">${['happy','angry','surprised','sick','silly','sad'].map((f,i)=>emoArt(f,FACES[i])).join('')}</span><span>${feelings.length} feelings, like happy and sad</span></button><h2>Categories</h2><button class="wide" id="toCat" style="background:${CATS.s.colour}"><span class="fan">${[['vehicles','car'],['plants','sunflower'],['buildings','castle'],['food','ice cream'],['toys','robot'],['clothes','shirt']].map(([c,w])=>`<span class="chip">${thing(c,w)}</span>`).join('')}</span><span>Sort ${Object.values(THINGS).flatMap(Object.keys).length} pictures, like vehicles and plants</span></button><h2>Shapes</h2><button class="wide" id="toDraw" style="background:${CATS.d.colour}"><span class="fan">${['circle','star','square','heart','triangle','diamond'].map(shapeArt).join('')}</span><span>Draw ${Object.keys(SHAPES).length} biscuit shapes with a finger</span></button><h2>Writing</h2><button class="wide" id="toWrite" style="background:${CATS.w.colour}"><span class="fan">${glyphArt('a')+glyphArt('B')+glyphArt('c')+['cat','car','bus'].map(pictArt).join('')}</span><span>Letters a to z, then words like cat and car</span></button><h2>What is it for?</h2><button class="wide" id="toTell" style="background:${CATS.t.colour}"><span class="fan">${['stove','bed','scissors','umbrella','book','toothbrush'].map(u=>`<span class="chip">${art(u)}</span>`).join('')}</span><span>${uses.length} things to talk about, like a stove and a bed</span></button>`;
+  for(const[id,g]of[['toNum','n'],['toOpp','o'],['toEmo','e'],['toCat','s'],['toDraw','d'],['toWrite','w'],['toTell','t']])$(id).onclick=()=>{category(g);scrollTo(0,0)}};
 $('ride').innerHTML=busArt(10);$('ride').classList.add('bus','full');
 $('go').onclick=()=>{const l=nextOf()||L[0];place=catOf(l);go(l)};
 $('back').onclick=out;$('catBack').onclick=()=>{home();scrollTo(0,0)};$('mixUp').onclick=()=>go(CATS[place].mix);
@@ -1028,9 +1172,10 @@ $('toChart').onclick=()=>{place='home';stop();cur=null;enter();dots();chart(new 
 const fillVoices=()=>{const v=voices();$('voice').replaceChildren(new Option(clips?'Driver Bear (recorded)':'Best available',''),...v.map(x=>new Option(x.name,x.name)));$('voice').value=v.some(x=>x.name===S.voice)?S.voice:'';$('novoice').hidden=!!v.length};
 if(synth){synth.getVoices();synth.addEventListener?.('voiceschanged',()=>{silent=false;fillVoices()})}
 let sure=false;
-$('toAdult').onclick=()=>{fillVoices();$('rate').value=String(S.rate).replace(/^0/,'');$('fx').checked=S.fx;$('top').value=S.top;sure=false;$('reset').textContent='Start progress over';$('adult').showModal()};
+$('toAdult').onclick=()=>{fillVoices();$('rate').value=String(S.rate).replace(/^0/,'');$('fx').checked=S.fx;$('mic').checked=!!S.mic;$('mic').disabled=!Ear();$('top').value=S.top;sure=false;$('reset').textContent='Start progress over';$('adult').showModal()};
 $('voice').onchange=e=>{S.voice=e.target.value;save();say("Hi, friend! I'm Driver Bear! Let's count!")};
 $('rate').onchange=e=>{S.rate=+e.target.value;save();say("Hi, friend! I'm Driver Bear! Let's count!")};
+$('mic').onchange=e=>{S.mic=e.target.checked?1:0;deaf=false;save()};
 $('fx').onchange=e=>{S.fx=e.target.checked;save();pop()};
 $('top').onchange=e=>{S.top=e.target.value;save()};
 $('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear progress';return}S.done={};S.lv={};S.met={};save();home();sure=false;e.target.textContent='Progress cleared'};

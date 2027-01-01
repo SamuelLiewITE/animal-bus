@@ -8,8 +8,11 @@ A narrated, animated learning game for young children. It runs in any modern web
 - **Categories:** 48 pictures to sort, such as vehicles, plants and buildings
 - **Shapes:** 8 biscuit shapes to draw with a finger, such as a circle and a star
 - **Writing:** small and capital letters to watch, trace and write, then 12 short words such as cat and car
+- **What is it for?:** 24 everyday things, such as a stove; he says what each is for, or taps a picture
 
 Progress is saved only in the player's own browser. The game has no accounts, ads or tracking.
+
+"What is it for?" asks a grown-up before it uses the microphone. The browser turns speech into words and may send the sound to its own speech service (such as Google or Apple). The game saves no sound, and the microphone can be turned off under "For grown-ups".
 
 ## Run it on a computer
 
