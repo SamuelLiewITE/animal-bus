@@ -17,6 +17,6 @@ The recorded voice needs a small web server. From this folder, run `python -m ht
 
 ## Credits
 
-- Voice: "Bella" from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0)
+- Voice: made with [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI (MIT)
 - Font: [Baloo 2](https://fonts.google.com/specimen/Baloo+2) (SIL Open Font License), loaded from Google Fonts
 - Letter reader in Writing: trained on [EMNIST](https://www.nist.gov/itl/products-and-services/emnist-dataset), handwriting collected by NIST. It runs on the device, so drawings are not sent anywhere

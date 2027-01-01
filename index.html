@@ -370,7 +370,7 @@ const voice=()=>{const v=voices();return v.find(x=>x.name===S.voice)||LIKE.map(q
 /* recorded lines: voice.mp3 is every clip end to end, voice.json says where each one sits */
 const key=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
 const tape=new Audio(),urls={};let clips=null,bytes=null,cut=null;
-const ready=Promise.race([Promise.all([fetch('voice.json').then(r=>r.ok?r.json():{}),fetch('voice.mp3').then(r=>r.ok?r.arrayBuffer():null)]).then(([j,b])=>{if(b){clips=j;bytes=b}}).catch(()=>{}),new Promise(f=>setTimeout(f,6000))]).then(()=>{ready.done=true});
+const ready=Promise.race([Promise.all([fetch('voice.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}),fetch('voice.mp3',{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():null)]).then(([j,b])=>{if(b){clips=j;bytes=b}}).catch(()=>{}),new Promise(f=>setTimeout(f,6000))]).then(()=>{ready.done=true});
 const clip=x=>{const k=key(x),c=!S.voice&&clips?.[k];return c?urls[k]??=URL.createObjectURL(new Blob([bytes.slice(c[0],c[0]+c[1])],{type:'audio/mpeg'})):''};
 addEventListener('click',()=>{if(tape.src)return;tape.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';tape.play().catch(()=>{})},{capture:true,once:true});
 let lilt=0;
